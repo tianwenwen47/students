@@ -290,6 +290,12 @@ main[data-page=patient]{max-width:1120px;padding:20px 18px 60px}
 .pt-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
 .pt-nav .go{margin-left:auto;min-width:150px}
 .pt-disclaimer{font-size:12px;color:#728098;margin-top:18px;text-align:center}
+.product-intro-new .intro-familiar{display:block;background:linear-gradient(145deg,#f7fbff,#fff 65%);padding:54px 6%}
+.intro-familiar>div:first-child{max-width:900px;margin-bottom:30px}
+.intro-familiar-shot{margin:0;overflow:hidden;border:1px solid #d6e3f3;border-radius:18px;background:#fff;box-shadow:0 16px 36px #315b8518}
+.intro-familiar-shot img{display:block;width:100%;height:auto}
+.intro-familiar-shot figcaption{padding:12px 18px;color:#5e7595;font-size:14px;border-top:1px solid #e4edf8}
+@media(max-width:780px){.product-intro-new .intro-familiar{padding:36px 22px}.intro-familiar-shot figcaption{font-size:12px}}
 @media(max-width:760px){.pt-grid{grid-template-columns:1fr}.pt-kv{grid-template-columns:1fr 1fr}.pt-steps button{min-width:120px;font-size:13px}.pt-input{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style><div id="top"><header><b id="brand">∿　声研室　<small style="color:#acd8cd">学生端</small></b><nav id="nav" class=row></nav></header><div id="path"></div></div><div id="noticeBar" style="text-align:center;background:#fff4dc;color:#72532d;font-size:13px">教学模拟 · 依据 GB/T 16296.1—2018 / ISO 8253-1:2010 · 普通设备未经校准，严禁用于真人听力检测</div><main id="app"></main><footer><div id="legal">本系统为教学模拟工具，所有虚拟病例、听阈数值、掩蔽判断规则均为课程练习用示例，不构成诊断意见。电脑、手机及普通耳机未经听力计校准，页面播放的任何声音的音量不能等同于 dB HL，严禁用于真人听力检测或听力评估。练习记录仅保存在本机浏览器，涉及真实学生信息时请遵守学校数据管理规定。</div></footer><dialog id="pop"></dialog><div role=status id="msg"></div>
 <script>const CONFIG={standard:'GB/T 16296.1—2018 / ISO 8253-1:2010',cases:[
@@ -356,7 +362,7 @@ const RULEQUIZ=[
 ['6.2.2','熟悉阶段由清晰可闻级降至无反应后，如何升至有反应？',['20 dB 降、10 dB 升','20 dB 降、20 dB 升','10 dB 降、10 dB 升'],'20 dB 降、10 dB 升'],
 ['6.2.3.2','国标上升法：最多 5 次上升中同一声级需几次？',['3 次','2 次','4 次'],'5 升 3 同（简化 3 升 2 同）'],
 ['6.2.3.2','对侧掩蔽的国标触发判据？',['任一频率未掩蔽气导 ≥40 dB HL','双耳气导差 ≥40 dB HL','气骨导差 ≥40 dB HL'],'任一频率未掩蔽 ≥40 dB HL 即掩蔽'],
-['第 10 章','右 / 左气导加掩蔽的听力图符号？',['△ / □','○ / □','△ / ×'],'加掩蔽 △ / □，无掩蔽 ○ / ×']
+['第 10 章','右耳、左耳的掩蔽气导听阈，在听力图上分别用什么符号？',['△ / □','○ / □','△ / ×'],'右耳掩蔽气导 △，左耳掩蔽气导 □；未掩蔽气导分别为 ○ / ×']
 ];
 let db={h:[],p:[],rule:0,method:0},local=true
 try{db=JSON.parse(localStorage.getItem(K))||db}catch{local=false}
@@ -452,7 +458,7 @@ const qTotal=()=>questionPages().length;
 function changeQuestionMode(detail){db.questionDetail=detail;s.qPage=0;save();draw()}
 function questionDone(id){return id===0?s.prep.envNoise==='ok'&&s.prep.calib==='ok':id<=QUIZ.length?s.prep.quiz[QUIZ[id-1].k]!=null:s.prep.ruleQuiz[id-1-QUIZ.length]!=null}
 function brief(){let pages=questionPages(),p=Math.min(s.qPage||0,pages.length-1);s.qPage=p;let ids=pages[p],last=p===pages.length-1;
-return '<div class="kps grouped"><div class="question-toolbar"><div><h2>开测准备</h2><small>'+ (db.questionDetail?'详尽模式 · 全部 10 题':'简约模式 · 6 道关键题')+' · 已答 '+questionIds().filter(questionDone).length+' / '+questionIds().length+'</small></div><div class=seg>'+btn('简约模式','changeQuestionMode(false)',!db.questionDetail?'on':'')+btn('详尽模式','changeQuestionMode(true)',db.questionDetail?'on':'')+'</div></div><p class=question-note>'+(db.questionDetail?'包含准备流程、给声、熟悉、阈值、掩蔽与图例知识。':'保留四项开测准备、阈值判定与掩蔽判断。切换模式会保留已选答案。')+'</p><div class=question-pages>'+map(pages,(arr,i)=>btn(i===0?'开测准入':'题目 '+((i-1)*3+1)+'—'+Math.min(i*3,questionIds().length),'setQPage('+i+')',i===p?'on':''))+'</div><p class=question-note>选项随机排序，选中仅作记录，不即时显示对错。</p><div class="question-stack">'+map(ids,id=>'<section class=kp-card>'+singleQuestion(id)+'</section>')+'</div><div class=kp-nav>'+(p?btn('← 上一页','setQPage('+(p-1)+')'):'<span></span>')+'<small>第 '+(p+1)+' / '+pages.length+' 页</small>'+btn(last?(s.start&&s.backJ>0?'返回测试 →':'进入初步熟悉 →'):'下一页 →','qNext()','go')+'</div></div>'
+return '<div class="kps grouped"><div class="question-toolbar"><div><h2>开测准备</h2><small>'+ (db.questionDetail?'详尽模式 · 全部 10 题':'简约模式 · 6 道关键题')+' · 已答 '+questionIds().filter(questionDone).length+' / '+questionIds().length+'</small></div><div class=seg>'+btn('简约模式','changeQuestionMode(false)',!db.questionDetail?'on':'')+btn('详尽模式','changeQuestionMode(true)',db.questionDetail?'on':'')+'</div></div><p class=question-note>'+(db.questionDetail?'包含准备流程、给声、熟悉、阈值、掩蔽与图例知识。':'保留四项开测准备、阈值判定与掩蔽判断。切换模式会保留已选答案。')+'</p><div class=question-pages>'+map(pages,(arr,i)=>btn(i===0?'开测准入':'题目 '+((i-1)*3+1)+'—'+Math.min(i*3,questionIds().length),'setQPage('+i+')',i===p?'on':''))+'</div><div class="question-stack">'+map(ids,id=>'<section class=kp-card>'+singleQuestion(id)+'</section>')+'</div><div class=kp-nav>'+(p?btn('← 上一页','setQPage('+(p-1)+')'):'<span></span>')+'<small>第 '+(p+1)+' / '+pages.length+' 页</small>'+btn(last?(s.start&&s.backJ>0?'返回测试 →':'进入初步熟悉 →'):'下一页 →','qNext()','go')+'</div></div>'
 }
 
 function setQPage(i){s.qPage=Math.max(0,Math.min(qTotal()-1,i));draw();scrollTo(0,0)}
@@ -858,12 +864,10 @@ dl('听力解读与行动清单.csv',[['项目','内容'],['来源',pt.src>=0?'�
 function ptHelp(){modal('<h2>使用说明</h2><p>本页为「听力图解读与康复引导」演示原型，分四步：选择示例或手动录入双耳 6 个频率的气导听阈 → 查看通俗解读与 WHO 2021 分级 → 勾选生活困扰与目标 → 生成可打印、可导出的行动清单。</p><p>点击顶部「专业训练」可切换到纯音测听学生端，体验完整国标操作流程与 10 项评分。所有数据仅保存在本机浏览器，不用于真人听力检测。</p>')}
 
 function routeBar(){$('path').innerHTML=''}
-function celebrate(){document.querySelector('.celebrate')?.remove();let el=document.querySelector('.ring b');if(!el)return
+function celebrate(){document.querySelector('.celebrate')?.remove();let el=document.querySelector('.ring b');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return toast('训练已结算 · '+report.score+' 分')
  let box=document.createElement('div');box.className='celebrate';box.setAttribute('aria-hidden','true');document.body.append(box)
- let score=report.score,start=performance.now()
- function count(t){let f=Math.min(1,(t-start)/900);el.textContent=Math.round(score*(1-(1-f)**3));if(f<1)requestAnimationFrame(count)}
- requestAnimationFrame(count);el.closest('section').animate([{transform:'scale(.78)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:650})
+ if(el){let score=report.score,start=performance.now();function count(t){let f=Math.min(1,(t-start)/900);el.textContent=Math.round(score*(1-(1-f)**3));if(f<1)requestAnimationFrame(count)}requestAnimationFrame(count);el.closest('section')?.animate([{transform:'scale(.78)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:650})}
  for(let i=0;i<(innerWidth<600?85:165);i++){let q=document.createElement('i'),side=i%2,x=side?innerWidth:0,y=innerHeight*.64,dx=(side?-1:1)*innerWidth*(.08+Math.random()*.95),h=innerHeight*(.55+Math.random()*.94)
  q.style.cssText='width:8px;height:'+(6+Math.random()*11)+'px;border-radius:'+(i%4?'2px':'50%')+';background:'+['#09ae92','#ffba33','#f46767','#538ffa','#a07afa'][i%5]
  box.append(q);q.animate(Array.from({length:31},(_,k)=>{let t=k/30;return {transform:'translate('+(x+dx*t+12*Math.sin(12*t))+'px,'+(y-4*h*t*(1-t)+innerHeight*.52*t*t)+'px) rotate('+(t*1100)+'deg) rotateY('+(t*820+i)+'deg)',opacity:Math.min(1,(1-t)*5)}}),{duration:1900+Math.random()*1300,delay:Math.random()*480})}
@@ -925,5 +929,7 @@ const changeBase=change;change=(e,f)=>{changeBase(e,f);if(!busy&&page==='run'&&s
 const drawFreqBase=draw;draw=()=>{drawFreqBase();if(s){let lcd=document.querySelector('.lcd');if(lcd){let cells=lcd.querySelectorAll('div');if(cells[0])cells[0].innerHTML=(s.f===6?125:F[s.f])+' <small>Hz</small>';if(cells[1])cells[1].innerHTML=s.l+' <small>dB HL</small>';let old=lcd.parentElement.querySelector('.current-ear');if(old)old.remove();let tag=document.createElement('div');tag.className='current-ear';tag.textContent='当前测试耳：'+(['右耳','左耳'][s.e]||'未选择');lcd.parentElement.insertBefore(tag,lcd)}}};
 const helpBase=help;help=()=>{modal('<h2>测听操作规则</h2><p><b>上升法</b>：标准判定为最多 5 次上升中，同一声级有 3 次反应。简化判定为 3 次上升中，同一声级有 2 次反应。</p><p><b>升降法</b>：标准判定为 3 次上升和 3 次下降。简化判定为 2 次上升和 2 次下降，且最小反应级差不超过 5 dB。</p><p>当前选择的判定方式会同步显示在测听控制区和训练报告中。阈值记录前需要满足当前规则。</p><p>'+btn('打开完整帮助','helpBase()','go')+btn('关闭','$("pop").close()')+'</p>')};
 const drawBase=draw;draw=function(){drawBase();if(page==='run'&&s?.j<=3){let box=document.querySelector('.freqs'),old=box?.querySelector('[data-f125]');if(old)old.remove();let bc=box?.querySelector('button[disabled]');if(bc&&s.j===3&&bc.textContent.includes('8000')){bc.disabled=false;bc.removeAttribute('title');bc.innerHTML='8000';bc.onclick=()=>{if(!busy){s.f=5;s.l=s.startLvl;s.run=[];notice='已切换至 8000 Hz 骨导';draw()}}}if(box&&s.j!==3){let b=document.createElement('button');b.type='button';b.dataset.f125='1';b.textContent='125';b.className=s.f===6?'on':'';b.onclick=()=>{if(!busy){s.f=6;s.l=s.startLvl;s.run=[];notice='已切换至 125 Hz 气导';draw()}};box.prepend(b)}}};
+const homeFamiliarBase=home;
+home=()=>homeFamiliarBase().replace('<div class="intro-feature reverse"><div><small>核心功能 02</small>',`<div class="intro-feature intro-familiar"><div><small>训练环节 · 初步熟悉</small><h3>先学会找起始声级，再进入听阈测定</h3><p>在平台的“初步熟悉”环节，学生先为 1000 Hz 信号选择清晰可闻的起始声级，再根据模拟被试的应答，练习递减、递增和同级复现。页面同步显示当前步骤、应答指示灯和熟悉记录，帮助学生理解每一步为什么这样操作。</p><ul><li>选择清晰可闻的起始信号</li><li>按页面提示进行 20 dB 递减、10 dB 递增</li><li>同级复现确认后进入正式测阈</li></ul></div><figure class="intro-familiar-shot"><img src="assets-familiarization.png" alt="平台初步熟悉训练页面，展示四步流程、起始声级选择、应答指示灯与熟悉记录" loading="lazy"><figcaption>平台实际页面 · 初步熟悉训练</figcaption></figure></div><div class="intro-feature reverse"><div><small>核心功能 02</small>`);
 const homeUseBase=draw;draw=function(){homeUseBase();if(page==='home'&&!document.getElementById('homeUse')){let target=document.querySelector('.intro-flow');if(target){let b=document.createElement('button');b.id='homeUse';b.className='go home-use';b.textContent='立即使用';b.onclick=()=>go('modes');target.appendChild(b)}}};draw();if(page!=='patient'&&!db.p.length)profile()
 </script></html>
