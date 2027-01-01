@@ -290,12 +290,12 @@ main[data-page=patient]{max-width:1120px;padding:20px 18px 60px}
 .pt-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
 .pt-nav .go{margin-left:auto;min-width:150px}
 .pt-disclaimer{font-size:12px;color:#728098;margin-top:18px;text-align:center}
-.product-intro-new .intro-familiar{display:block;background:linear-gradient(145deg,#f7fbff,#fff 65%);padding:54px 6%}
-.intro-familiar>div:first-child{max-width:900px;margin-bottom:30px}
-.intro-familiar-shot{margin:0;overflow:hidden;border:1px solid #d6e3f3;border-radius:18px;background:#fff;box-shadow:0 16px 36px #315b8518}
+.product-intro-new .intro-familiar{background:#f5f9ff}
+.intro-familiar-shot{margin:0;min-width:0;overflow:hidden;border:1px solid #d6e3f3;border-radius:18px;background:#fff;box-shadow:0 16px 36px #315b8518;transition:transform .35s ease,box-shadow .35s ease}
+.intro-familiar:hover .intro-familiar-shot{transform:translateY(-8px) rotate(.4deg);box-shadow:0 20px 38px #4773d526}
 .intro-familiar-shot img{display:block;width:100%;height:auto}
 .intro-familiar-shot figcaption{padding:12px 18px;color:#5e7595;font-size:14px;border-top:1px solid #e4edf8}
-@media(max-width:780px){.product-intro-new .intro-familiar{padding:36px 22px}.intro-familiar-shot figcaption{font-size:12px}}
+@media(max-width:780px){.intro-familiar-shot figcaption{font-size:12px}}
 @media(max-width:760px){.pt-grid{grid-template-columns:1fr}.pt-kv{grid-template-columns:1fr 1fr}.pt-steps button{min-width:120px;font-size:13px}.pt-input{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style><div id="top"><header><b id="brand">∿　声研室　<small style="color:#acd8cd">学生端</small></b><nav id="nav" class=row></nav></header><div id="path"></div></div><div id="noticeBar" style="text-align:center;background:#fff4dc;color:#72532d;font-size:13px">教学模拟 · 依据 GB/T 16296.1—2018 / ISO 8253-1:2010 · 普通设备未经校准，严禁用于真人听力检测</div><main id="app"></main><footer><div id="legal">本系统为教学模拟工具，所有虚拟病例、听阈数值、掩蔽判断规则均为课程练习用示例，不构成诊断意见。电脑、手机及普通耳机未经听力计校准，页面播放的任何声音的音量不能等同于 dB HL，严禁用于真人听力检测或听力评估。练习记录仅保存在本机浏览器，涉及真实学生信息时请遵守学校数据管理规定。</div></footer><dialog id="pop"></dialog><div role=status id="msg"></div>
 <script>const CONFIG={standard:'GB/T 16296.1—2018 / ISO 8253-1:2010',cases:[
@@ -930,6 +930,8 @@ const drawFreqBase=draw;draw=()=>{drawFreqBase();if(s){let lcd=document.querySel
 const helpBase=help;help=()=>{modal('<h2>测听操作规则</h2><p><b>上升法</b>：标准判定为最多 5 次上升中，同一声级有 3 次反应。简化判定为 3 次上升中，同一声级有 2 次反应。</p><p><b>升降法</b>：标准判定为 3 次上升和 3 次下降。简化判定为 2 次上升和 2 次下降，且最小反应级差不超过 5 dB。</p><p>当前选择的判定方式会同步显示在测听控制区和训练报告中。阈值记录前需要满足当前规则。</p><p>'+btn('打开完整帮助','helpBase()','go')+btn('关闭','$("pop").close()')+'</p>')};
 const drawBase=draw;draw=function(){drawBase();if(page==='run'&&s?.j<=3){let box=document.querySelector('.freqs'),old=box?.querySelector('[data-f125]');if(old)old.remove();let bc=box?.querySelector('button[disabled]');if(bc&&s.j===3&&bc.textContent.includes('8000')){bc.disabled=false;bc.removeAttribute('title');bc.innerHTML='8000';bc.onclick=()=>{if(!busy){s.f=5;s.l=s.startLvl;s.run=[];notice='已切换至 8000 Hz 骨导';draw()}}}if(box&&s.j!==3){let b=document.createElement('button');b.type='button';b.dataset.f125='1';b.textContent='125';b.className=s.f===6?'on':'';b.onclick=()=>{if(!busy){s.f=6;s.l=s.startLvl;s.run=[];notice='已切换至 125 Hz 气导';draw()}};box.prepend(b)}}};
 const homeFamiliarBase=home;
-home=()=>homeFamiliarBase().replace('<div class="intro-feature reverse"><div><small>核心功能 02</small>',`<div class="intro-feature intro-familiar"><div><small>训练环节 · 初步熟悉</small><h3>先学会找起始声级，再进入听阈测定</h3><p>在平台的“初步熟悉”环节，学生先为 1000 Hz 信号选择清晰可闻的起始声级，再根据模拟被试的应答，练习递减、递增和同级复现。页面同步显示当前步骤、应答指示灯和熟悉记录，帮助学生理解每一步为什么这样操作。</p><ul><li>选择清晰可闻的起始信号</li><li>按页面提示进行 20 dB 递减、10 dB 递增</li><li>同级复现确认后进入正式测阈</li></ul></div><figure class="intro-familiar-shot"><img src="assets-familiarization.png" alt="平台初步熟悉训练页面，展示四步流程、起始声级选择、应答指示灯与熟悉记录" loading="lazy"><figcaption>平台实际页面 · 初步熟悉训练</figcaption></figure></div><div class="intro-feature reverse"><div><small>核心功能 02</small>`);
+home=()=>homeFamiliarBase()
+ .replace('<small>核心功能 03</small>','<small>核心功能 04</small>')
+ .replace('<div class="intro-feature reverse"><div><small>核心功能 02</small>',`<div class="intro-feature intro-familiar"><div><small>核心功能 02</small><h3>初步熟悉，建立测阈起点</h3><p>先选择 1000 Hz 清晰可闻的起始声级，再观察模拟被试的应答，完成从有反应到无反应、再回到有反应的练习。</p><ul><li>选择清晰可闻的起始信号</li><li>练习 20 dB 递减、10 dB 递增</li><li>同级复现后进入正式测阈</li></ul></div><figure class="intro-familiar-shot"><a href="assets-familiarization.png" target="_blank" rel="noopener" aria-label="查看初步熟悉训练页面完整截图"><img src="assets-familiarization.png" alt="平台初步熟悉训练页面，展示四步流程、起始声级选择、应答指示灯与熟悉记录" loading="lazy"></a><figcaption>平台实际页面 · 点击查看完整界面</figcaption></figure></div><div class="intro-feature reverse"><div><small>核心功能 03</small>`);
 const homeUseBase=draw;draw=function(){homeUseBase();if(page==='home'&&!document.getElementById('homeUse')){let target=document.querySelector('.intro-flow');if(target){let b=document.createElement('button');b.id='homeUse';b.className='go home-use';b.textContent='立即使用';b.onclick=()=>go('modes');target.appendChild(b)}}};draw();if(page!=='patient'&&!db.p.length)profile()
 </script></html>
