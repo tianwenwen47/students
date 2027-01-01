@@ -1,0 +1,928 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>声研室 · 纯音测听与掩蔽虚拟训练系统</title><link rel="icon" type="image/png" href="logo-ear-wave.png">
+<style>
+#brand{display:inline-flex;align-items:center;gap:10px}.brand-logo{display:block;width:42px;height:42px;object-fit:contain;flex:none}@media(max-width:480px){.brand-logo{width:34px;height:34px}#brand{gap:6px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#0e3b3e;font:15px/1.7 "Microsoft YaHei",sans-serif;--t:#375fe6;--a:#e9a23b;--r:#d8453c;--b:#2c63d4}header,footer{background:#0e3b3e;color:white;padding:12px 5%}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header b{font-size:19px;margin-right:auto}header button{background:#ffffff12;color:white;border:0}main,footer div{max-width:1220px;margin:auto}main{padding:32px 20px 80px;min-height:78vh}footer{background:#fff4dc;color:#72532d;font-size:13px}button,input,select{font:inherit;min-height:44px;min-width:44px;border:1px solid #d3e0dd;border-radius:9px;color:inherit;background:white;padding:7px 13px;max-width:100%}button,summary{cursor:pointer}button:hover{box-shadow:0 0 0 2px #72b7ac}button:active{transform:translateY(2px)}.on,.go{background:var(--t);color:white;border-color:transparent}.hot{background:var(--a);color:#352715;border:none;font-weight:bold}.off,button:disabled{opacity:.5}.grid,.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin:16px 0}.desk{grid-template-columns:300px 1fr 315px}section,dialog{background:white;border:1px solid #e2e8e6;padding:22px;border-radius:16px;box-shadow:0 2px 8px #0e3b3e10;min-width:0}dialog{width:min(450px,94vw);color:inherit}dialog::backdrop{background:#0e303866}h1,h2,h3{line-height:1.35;margin:0 0 15px}h1{font-size:clamp(26px,4vw,46px)}p,small{color:#5c6f6c}small{font-size:13px}.hero{background:#dff0eb;padding:8%;position:relative;overflow:hidden}.hero svg{margin:20px 0}.tag,.tip{background:#e6f4f0;padding:7px 12px;border-radius:8px;display:inline-block}.tip{background:#fff2d9;color:#755019;margin:10px 0}.R{color:var(--r)}.L{color:var(--b)}.big{font:bold 34px monospace}.line{border-bottom:1px solid #e2e8e6;padding:10px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.machine{background:#dbe2e2;border:7px solid #32454a;padding:12px}.machine button{box-shadow:0 3px #a2b1b2;flex:1;padding:6px}.machine .on:before{content:'● ';color:#ff7365}.lcd{background:#18262a;color:#ff7569;padding:12px;border-radius:8px;font: bold 28px monospace;margin:14px 0}.lcd small{color:#ffd4c5}.machine .row{margin:10px 0}svg{display:block;width:100%}.scroll{overflow:auto;max-height:300px}table{width:100%;white-space:nowrap;font-size:14px;text-align:center;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #dee7e6}.wide,input{width:100%}progress{accent-color:var(--t);width:100%}#msg{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#102f31;color:white;border-radius:10px;padding:12px;z-index:4;pointer-events:none}#msg:empty{display:none}.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;margin:auto}.ring b{background:white;border-radius:50%;width:116px;line-height:116px;text-align:center}details{margin:12px 0}summary{font-weight:bold;padding:10px}#fire{font-size:18px;padding:13px}.steps{margin-bottom:14px}.steps button{flex:auto;font-size:14px}.node{border-radius:50%;width:48px;height:48px}.pair{grid-template-columns:1fr 1fr}.pair>*{min-width:0}
+@media(max-width:990px){.desk,.pair{grid-template-columns:1fr}.desk>section:nth-child(2){grid-row:1}#fire{position:fixed;bottom:8px;left:4%;width:92%;z-index:3}main{padding:16px 10px 90px}section{padding:15px}header b{width:100%}header{gap:4px;padding:10px}header button{padding:6px}footer{padding-bottom:85px}.desk svg{max-height:210px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{button,header,#msg,.steps{display:none!important}section{break-inside:avoid}main{padding:0}.scroll{max-height:none}}
+
+body{background:linear-gradient(#eaf4f3,transparent 420px),#f5f8fa;color:#153649}
+header{padding:10px max(4%,calc((100% - 1180px)/2));background:#102e3d}header b{letter-spacing:1px}header button{background:transparent;color:#e1efef}
+#top{position:sticky;top:0;z-index:9}#path:empty{display:none}#path{background:#fff;border-bottom:1px solid #dce8ea;box-shadow:0 6px 22px #1838450a}
+.track{max-width:1220px;margin:auto;display:flex;padding:0 18px;justify-content:space-between;align-items:center}
+.track button{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 4px;background:none;border:none;border-radius:0;position:relative;color:#687e8a;font-size:14px;white-space:nowrap}
+.track button:hover{box-shadow:none;color:#107d73}.track i{display:grid;place-items:center;height:28px;width:28px;font:600 14px monospace;border-radius:50%;background:#edf2f5;color:#607681}
+.track em{height:2px;background:#e2eaee;flex:1;margin:0 10px}
+.track .passed i,.track .linked{background:#c5efe5;color:#097b67}.track .active{color:#00786c;font-weight:bold}.active i{background:#078575;color:white;box-shadow:0 0 0 5px #e3f6f1}.track .active:after{content:"";position:absolute;bottom:0;height:3px;width:100%;background:#078575;border-radius:4px}
+main{padding-top:22px}section{box-shadow:0 5px 18px #193c5009;border-color:#e0e9ec}.desk{gap:16px}.desk>section:not(.machine){padding:18px}.desk svg{margin:14px auto}.machine{background:#edf2f4;border:1px solid #cfdbdf;box-shadow:inset 0 0 0 5px #dfe7ea;padding:19px}.machine button{font-weight:600;box-shadow:0 2px 0 #c2cfd4}.machine .R.tag{background:#ffe0dc;border-color:#e39e98}.machine .L.tag{background:#dbeaff;border-color:#97bbeb}.lcd{padding:16px;background:linear-gradient(125deg,#112534,#203647);border:3px solid #364e5b;letter-spacing:1px}.go,#fire{background:#087e72;box-shadow:0 4px 10px #087e7222}.hot{background:#ffbd56}.hero{background:linear-gradient(135deg,#d0f1ea,#eaf3fb)}
+#clock{margin-left:auto;font:600 19px monospace}.session h3{margin:0}.session button{background:white;color:#526b79}.award{text-align:center;color:#087e72;font-weight:bold;letter-spacing:2px;margin:0 0 15px}.ring+center h2{color:#966014;margin-top:16px}.ring{box-shadow:0 0 0 8px #ebf8f5}.celebrate{position:fixed;inset:0;z-index:99;pointer-events:none;overflow:hidden}.celebrate i{position:absolute;top:0;left:0}
+@media(max-width:850px){.track{padding:0 4px}.track em{display:none}.track button{font-size:11px;gap:5px;flex-direction:column;padding:9px 0;flex:1}.track i{height:22px;width:22px;font-size:12px}header b{width:auto;font-size:16px}header{justify-content:center}header nav{gap:2px}header small{display:none}.session h3{font-size:15px}}
+@media(max-width:480px){header{padding:3px 8px}header button{font-size:12px;padding:4px;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track button{white-space:normal;line-height:1.25;min-width:0}.track span{max-width:4em}.track .active:after{width:80%}}
+@media print{#top,.celebrate,#noticeBar,.pt-steps,.pt-nav,footer{display:none}}
+
+html,body{min-height:100%;overflow-x:hidden}body{--t:#375fe6;--a:#375fe6;background:#f7f9fc;color:#101a30;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,#path{background:white;color:#101a30;border-bottom:1px solid #e2e7ef;box-shadow:none}
+header b{letter-spacing:0}header b small{color:#65738b!important}header button{color:#47556d;background:white}
+#top+div,footer{color:#64748b!important;background:#f7f9fc!important}
+#top+div{padding:5px;font-size:12px!important}
+section,dialog,.machine,.hero{background:#fff;border:1px solid #dfe5ef;border-radius:12px;box-shadow:0 1px 2px #14213c09}
+h1{font-size:clamp(26px,3vw,38px)}h2{font-size:22px}h3{font-size:18px}
+p,small{color:#64748b}
+button,select,input,.machine button{font-size:14px;border-radius:7px;border-color:#dde4ee;box-shadow:none}
+button:hover,.machine button:hover{background:#eff4ff;box-shadow:none;color:#2951d1}
+.go,.on,.hot,#fire,.machine button.on{background:#375fe6;color:white;border:1px solid #375fe6;box-shadow:none;font-weight:500}
+.go:hover,.on:hover,.hot:hover,#fire:hover,.machine button.on:hover{background:#244bca;color:white}
+.tag,.tip,.track .passed i,.track .linked{background:#eef2ff;color:#3458cf}
+.track .active,.track button:hover{color:#375fe6}.track .active i,.track .active:after{background:#375fe6;box-shadow:none}
+.lcd{background:#f6f8fc;border:1px solid #e3e9f2;color:#101a30;font-weight:600}.lcd small{color:#66758c}.machine .on:before{display:none}
+.machine hr{border:none;border-top:1px solid #e6ebf3;margin:20px 0}
+main[data-page=report]{max-width:1600px;padding:0}
+.report{display:grid;grid-template-columns:clamp(215px,20vw,286px) minmax(0,1fr);border-top:1px solid #e3e8f1}
+.report aside{background:#fff;border-right:1px solid #dfe5ef;padding:10px;max-height:calc(100vh - 165px);overflow:auto;position:sticky;top:130px}
+aside h3{padding:8px 12px 16px;border-bottom:1px solid #e3e9f2}
+aside button{display:block;text-align:left;border:none;width:100%;margin-bottom:5px;padding:12px;line-height:1.9}
+aside .selected{background:#eef2ff;color:#3157dc}aside small{display:block}
+.sheet{padding:30px clamp(20px,3.6vw,56px);min-width:0}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.headline h1,.headline h3{margin:0}.headline h1{font-size:28px}.sheet button{min-height:40px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.metrics section{padding:15px 18px}.metrics small{display:block;font-weight:600;margin-bottom:4px}
+.metrics strong,.metrics .big{font:650 23px/1.5 "Segoe UI",sans-serif}
+.metrics .ring{display:inline;width:auto;height:auto;background:none;box-shadow:none}
+.metrics .ring b{display:inline;background:transparent}
+.metrics em{font-style:normal;font-size:14px;color:#728098}
+.metrics .status{color:#19704e;background:#e4f8ec;border-radius:5px;padding:4px 9px;font-size:16px}
+.plot{margin:18px 0 8px;border:1px solid #e8ecf3;border-radius:9px;padding:18px 5px}
+.plot svg{max-width:720px;margin:auto;max-height:560px}
+.plot svg path[stroke="#b7cdca"]{stroke:#ccd5e2;stroke-dasharray:3 2}
+.plot svg path[stroke="#e3ebea"],.plot svg path[stroke="#ccd9da"]{stroke:#edf1f6}
+.plot svg g[font-size]{fill:#64748b}
+.sheet>section{margin-bottom:18px}.sheet progress{height:10px;margin:6px 0 14px}.sheet summary{font-size:14px}.sheet details{border-bottom:1px solid #edf0f6}
+@media(max-width:950px){.report{display:block}.report aside{position:static;display:flex;max-height:none;gap:5px;align-items:center;border-bottom:1px solid #e0e6ef}.report aside>*{flex:none;white-space:nowrap;width:auto;margin:0}.report aside h3{border:none;font-size:15px;padding:6px}.report aside button{padding:5px 12px}.sheet{padding:16px}}
+@media(max-width:650px){.metrics{grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.metrics section,.sheet>section{padding:12px}.sheet{padding:12px}.sheet .headline h1{font-size:23px}.plot{padding:8px 0}.sheet .headline button{padding:7px 10px}}
+@media print{.report aside{display:none}.report{display:block}.sheet{padding:0}.plot svg{max-height:400px}}
+
+.guide{border-top:1px solid #e3e8f1;padding-top:20px;margin-top:24px}
+.guide div{display:flex;align-items:center;gap:12px;margin:13px 0;color:#50627c;font-size:14px}
+.guide b{color:#18263d;white-space:nowrap}
+.lamp{display:inline-block;flex:none;border-radius:50%;width:12px;height:12px;background:var(--light)}
+.gray{--light:#b9c4d3}.amber{--light:#eda71a}.green{--light:#12b77a}.red{--light:#eb5252}
+.signal{display:grid;justify-items:center;align-content:center;gap:21px;min-height:clamp(155px,24vh,225px);color:#52647c;font-size:14px}
+.signal .lamp{height:56px;width:56px;box-shadow:0 0 0 10px color-mix(in srgb,var(--light) 12%,white)}
+@media(max-width:650px){.signal{min-height:130px}.signal .lamp{width:42px;height:42px}}
+
+.desk{grid-template-columns:minmax(0,1.45fr) minmax(380px,.95fr);align-items:start;max-width:1440px;margin:0 auto}
+.desk section{padding:18px}.desk .machine .R{color:#c93737}.desk .machine .L{color:#245bd3}
+.machine .lcd{display:grid;grid-template-columns:1fr 1fr;font:650 25px/1.5 "Segoe UI",sans-serif;padding:12px 0;text-align:center;letter-spacing:0}
+.lcd div+div{border-left:1px solid #dce3ef}.lcd small{font-size:12px}
+.freqs,.adjust{display:grid;gap:7px;grid-template-columns:repeat(3,1fr);margin:8px 0 12px}
+.adjust{grid-template-columns:repeat(4,1fr)}.adjust button{padding:5px 2px;font-size:13px}
+.desk .signal{min-height:140px;gap:16px}.signal .lamp{width:46px;height:46px}
+.desk #fire{position:static;width:100%;padding:10px;font-size:16px}
+.check,.legend{font-size:13px;text-align:center;color:#596980;padding:11px 0}
+.legend{display:flex;justify-content:center;gap:22px;padding:0 0 12px}
+.desk svg{max-height:460px;min-height:360px;margin:10px auto}.desk .tip{text-align:center;font-size:14px;margin-bottom:0}.control-label{font-size:12px;color:#596980;font-weight:600;margin-left:4px}.kbd{display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:5px;font-size:12px;line-height:1.4;opacity:.9}.pulse-note{margin:8px auto;padding:6px 10px;border-radius:8px;background:#fff8e8;color:#8a5a00;font-size:12px;text-align:center;max-width:520px}
+@media(min-width:991px){.desk{align-items:stretch}.desk section:nth-child(2){display:flex;flex-direction:column}.desk .signal{flex:1}}
+@media(max-width:990px){.desk{grid-template-columns:1fr 1fr}.desk>section:nth-child(2){grid-row:auto}.desk section:last-child{grid-column:1/-1}.desk svg{max-height:350px}}
+@media(max-width:680px){.desk{grid-template-columns:1fr;gap:10px}.desk section,.desk>section:not(.machine){padding:14px}.desk .signal{min-height:100px}.desk .machine .row{margin:6px 0}.machine .lcd{margin:8px 0;padding:6px 0}.machine hr{margin:10px 0}.desk .signal .lamp{width:32px;height:32px}}
+
+.desk.chart-first{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start;max-width:960px;margin:0 auto}
+.chart-main,.controls{min-width:0}.controls{display:grid;gap:10px}
+.chart-main>section{padding:16px!important}.chart-main svg{width:100%;height:auto;max-width:450px;max-height:360px;margin:6px auto}
+.chart-main .legend{padding-bottom:8px;font-size:12px;gap:14px}.chart-main .check{border-top:1px solid #e7ecf3;padding-top:10px}
+.chart-first .controls section{padding:12px!important}.chart-first .controls .machine .row{margin:5px 0}
+.chart-first .controls .machine hr{margin:8px 0}
+.chart-first .controls .signal{min-height:66px;gap:8px}
+.chart-first .controls .signal .lamp{width:26px;height:26px;box-shadow:0 0 0 6px color-mix(in srgb,var(--light) 12%,white)}
+.chart-first .controls .lcd{margin:6px 0;padding:5px 0;font-size:22px}
+.chart-first .controls .freqs{margin:5px 0 8px}.chart-first .controls .freqs button,.chart-first .controls .adjust button{min-height:36px}
+.chart-first .controls .check{padding:6px 0}
+.chart-first .controls button{min-height:36px}
+.chart-first .controls .tip{margin:8px 0 0;padding:6px 10px;font-size:12.5px}
+@media(min-width:1400px){main[data-page=run]{max-width:1420px}.desk.chart-first{grid-template-columns:minmax(0,1fr) 310px;max-width:1040px}}
+@media(max-width:990px){.desk.chart-first{grid-template-columns:minmax(0,1fr) 280px}.chart-first .controls section:last-child{grid-column:auto}.chart-main>section{padding:14px!important}}
+@media(max-width:760px){.desk.chart-first{grid-template-columns:1fr}.chart-first .controls{grid-template-columns:1fr 1fr;gap:12px}.chart-first .controls .machine{grid-column:auto}.chart-first .controls .adjust{grid-template-columns:1fr 1fr}.chart-main svg{margin:8px auto}.chart-first .controls .headline{display:block}.chart-first .controls .headline small{display:block}}
+@media(max-width:480px){.chart-first .controls{grid-template-columns:1fr}.chart-first .controls .adjust{grid-template-columns:repeat(4,1fr)}.chart-main>section{padding:12px!important}}
+@media(min-width:761px) and (max-height:720px){main[data-page=run]{padding-top:12px}.chart-main svg{max-height:300px}.chart-first .controls .signal{min-height:52px}.chart-first .controls .lamp{width:22px;height:22px}}
+
+header nav{flex:1;justify-content:flex-end}header #nav .on{background:#eef2ff;color:#3157dc;border-color:transparent}
+.nav-more{position:relative;margin:0}.nav-more summary{font-size:14px;font-weight:400;padding:10px;list-style:none}
+.nav-more>div{position:absolute;right:0;top:100%;background:white;border:1px solid #dce4ef;border-radius:9px;box-shadow:0 8px 24px #20305016;min-width:140px;padding:6px;z-index:20}
+.nav-more button{display:block;width:100%;text-align:left}
+@media(max-width:760px){header b{width:100%}header nav{width:100%;justify-content:space-between;gap:0}header #nav button{max-width:none;padding:5px;font-size:12px}header .nav-more summary{padding:6px;font-size:12px}}
+
+.kps.grouped{max-width:1120px;width:100%}
+.question-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.question-toolbar h2{margin:0 0 5px}.question-note{margin:12px 0;font-size:13px}
+.question-pages{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.question-pages button{min-height:38px;padding:6px 14px}
+.question-stack{display:grid;gap:14px}.grouped .kp-card{padding:22px;margin:0}
+.grouped .kp-card h2{font-size:18px;margin:0 0 8px}
+.grouped .kp-q{font-size:15px;margin:0 0 12px}
+.grouped .kp-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grouped .kp-opts button{font-size:14px;line-height:1.6;padding:12px 14px;min-height:64px;text-align:left;white-space:normal}
+.grouped .kp-fb{margin-top:10px;padding:7px 11px;font-size:13px}
+.grouped .kp-nav{margin-top:18px;align-items:center}
+.grouped .kp-opts .on{background:#eef2ff;color:#3157dc;border-color:#375fe6}
+@media(max-width:760px){.grouped .kp-opts{grid-template-columns:1fr}.grouped .kp-opts button{min-height:44px}.grouped .kp-card{padding:16px}.grouped .kp-nav{flex-wrap:wrap}}
+
+/* 工作台布局 */
+main[data-page=run]{max-width:1320px;padding:18px 22px 55px}
+.desk.chart-first{max-width:none;margin:8px auto 20px;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);align-items:start;gap:16px}
+.chart-first .controls{display:contents}
+.chart-first .machine{grid-column:2;grid-row:1;padding:18px!important}
+.chart-first .controls>section:not(.machine){grid-column:1/-1;display:grid;grid-template-columns:130px minmax(140px,1fr) minmax(150px,1fr) minmax(130px,.8fr);gap:10px 20px;align-items:center;padding:16px 20px!important}
+.chart-first .controls>section:not(.machine) .headline{grid-column:1/-1}
+.chart-first .controls>section:not(.machine)>b{grid-column:1;grid-row:1}
+.chart-first .controls>section:not(.machine)>small:first-of-type{grid-column:2/4;grid-row:1}
+.chart-first .controls>section:not(.machine) .signal{min-height:54px;gap:5px;grid-column:1;grid-row:2}
+.chart-first .controls .adjust{margin:0;grid-template-columns:repeat(2,1fr)}
+.chart-first .controls #fire{min-height:52px}
+.chart-first .controls .check,.chart-first .controls .tip{grid-column:1/-1;margin:0;padding:6px}
+.chart-main>section{padding:20px!important}
+.chart-main svg{width:100%;height:clamp(290px,48vh,540px);max-height:none;margin:10px auto;display:block}
+.chart-main .legend{flex-wrap:wrap;gap:8px 20px}
+.chart-first .machine .freqs{grid-template-columns:repeat(3,1fr)}
+.chart-first .machine .row{flex-wrap:nowrap}
+.chart-first .machine label{align-items:center;line-height:1.5}
+.chart-first .machine input[type=checkbox]{width:18px;min-width:18px;min-height:18px;margin:0}
+@media(max-width:850px){.desk.chart-first{grid-template-columns:1fr}.chart-first .machine{grid-column:1;grid-row:auto}.chart-first .controls>section:not(.machine){grid-template-columns:1fr 1fr}.chart-first .controls>section:not(.machine)>b,.chart-first .controls>section:not(.machine)>small:first-of-type,.chart-first .controls>section:not(.machine) .signal{grid-column:auto;grid-row:auto}.chart-first .controls>section:not(.machine) .signal{grid-column:1/-1}.chart-main svg{height:clamp(230px,45vh,400px)}}
+@media(max-width:480px){main[data-page=run]{padding:10px 8px 65px}.chart-main>section{padding:12px!important}.chart-first .controls>section:not(.machine){gap:8px;padding:12px!important}.chart-first .controls #fire{grid-column:1/-1}.chart-first .controls>section:not(.machine)>button{grid-column:1/-1}}
+
+.live-db{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:12px;color:#526782;font-size:14px;background:#eef3ff;border:1px solid #d9e3ff;border-radius:7px;padding:5px 10px}
+.live-db strong{font-size:18px;color:#315bd5;font-variant-numeric:tabular-nums}
+@media(max-width:580px){.live-db{order:3;width:100%;margin:3px 0 0;justify-content:center}.chart-main .headline{flex-wrap:wrap}}
+
+.chart-signal{display:inline-flex;align-items:center;margin-left:auto;margin-right:10px;padding:3px 8px;border:1px solid #e1e7f0;border-radius:7px;background:#fafcff}
+.chart-head{justify-content:space-between;align-items:center;border-bottom:1px solid #edf1f6;padding:4px 2px 14px}.chart-head .chart-signal{margin:0;padding:8px 14px;font-size:18px}.chart-head .chart-signal .signal{font-size:18px;gap:10px}.chart-head .chart-signal .signal .lamp{width:24px;height:24px;box-shadow:0 0 0 6px color-mix(in srgb,var(--light) 12%,white)}.chart-head .live-db{margin:0;padding:10px 18px;font-size:18px}.chart-head .live-db strong{font-size:26px}
+.chart-signal .signal{min-height:0;display:flex;flex-direction:row;gap:7px;color:#52647c;font-size:13px}
+.chart-signal .signal .lamp{width:14px;height:14px;box-shadow:0 0 0 3px color-mix(in srgb,var(--light) 12%,white)}
+@media(max-width:580px){.chart-signal{order:2;margin-left:0}.chart-main .headline{align-items:center}}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls .machine,.controls>section:not(.machine){min-width:0}.controls>section:not(.machine) .adjust{grid-template-columns:1fr 1fr}.controls>section:not(.machine) #fire{grid-column:1/-1}.controls>section:not(.machine) .check,.controls>section:not(.machine) .tip{grid-column:1/-1}@media(max-width:760px){.controls{grid-template-columns:1fr}}
+.session{max-width:1360px;margin:auto}.session>h3{padding:6px 2px 12px;margin:0;font-size:21px}.session>h3 b{font-weight:500;color:#65758c}.session>#clock{position:absolute;right:150px;top:30px}
+.chart-first{gap:20px;align-items:stretch}.chart-first .chart-main>section{min-height:0}.chart-first .controls{gap:14px}.chart-first .machine{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:18px 20px!important}.chart-first .machine>small{display:block;margin-top:4px}.chart-first .machine hr{margin:16px 0}.chart-first .machine-actions{margin-top:auto;padding-top:14px}.chart-first .machine-actions:before{content:'操作控制';grid-column:1/-1;font-size:13px;font-weight:600;color:#65758c}.chart-first .machine-actions button{min-height:42px}.chart-first .machine-actions button:last-child{margin-top:2px}.chart-first .controls>section:not(.machine){padding:15px 18px!important}.chart-first .controls>section:not(.machine) .headline{margin-bottom:4px}.chart-first .chart-main .headline{border-bottom:1px solid #edf1f6;padding-bottom:10px}.chart-first .chart-main svg{height:clamp(300px,45vh,500px)}
+@media(max-width:850px){.session>h3{padding-top:3px}.session>#clock{position:static;float:right;margin-top:-38px}.chart-first .chart-main>section{min-height:0}.chart-first .machine{height:auto}.chart-first .machine-actions{margin-top:14px}.chart-first .chart-main svg{height:clamp(260px,48vh,450px)}}
+.chart-first .machine-actions .shortcut-hint{grid-column:1/-1;text-align:center;padding:7px 10px;border-radius:8px;background:#f3f6ff;color:#53698c;font-size:13px}
+.chart-first .machine-actions .shortcut-hint{font-size:0}.chart-first .machine-actions .shortcut-hint:after{content:'快捷键：S ↑ 升，F ↓ 降；步进大小由左侧设置';font-size:13px}
+.chart-first .machine-actions{margin-top:4px}
+.chart-first .machine .current-ear{margin:6px 0 0;padding:6px 10px;text-align:center;border-radius:7px;background:#eef2ff;color:#3157dc;font-size:13px;font-weight:600}
+.chart-first .machine .current-ear{display:none!important}
+.chart-first .machine:has(.R.tag):before,.chart-first .machine:has(.L.tag):before{display:block;margin:0 0 8px;padding:7px 10px;text-align:center;border-radius:8px;font-size:14px;font-weight:700}.chart-first .machine:has(.R.tag):before{content:'当前测试耳：右耳';background:#fff0ee;color:#c6423d}.chart-first .machine:has(.L.tag):before{content:'当前测试耳：左耳';background:#eef3ff;color:#3157dc}.chart-first .freqs button:last-child:not([data-f125]){display:none}
+.mask-guide{max-width:1220px;margin:0 auto 14px;padding:18px 22px!important;background:#eef3ff!important;border:1px solid #d9e3ff!important;box-shadow:none!important}.mask-guide h2{margin-bottom:10px;color:#2449a8}.mask-guide p{margin:10px 0 0;color:#53698c}.mask-guide-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mask-guide-steps span{padding:10px;background:#fff;border-radius:8px;color:#334d75;font-weight:600}.mask-guide-steps b{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:6px;border-radius:50%;background:#375fe6;color:#fff}@media(max-width:800px){.mask-guide-steps{grid-template-columns:1fr 1fr}}
+.mask-practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.mask-practice-grid>div{padding:14px;border:1px solid #e1e7f1;border-radius:10px;background:#fbfcff}.signal-box{min-height:58px;display:grid;place-items:center;margin-bottom:10px;border-radius:8px;background:#eef3ff;color:#3157dc;font-weight:600}@media(max-width:700px){.mask-practice-grid{grid-template-columns:1fr}}
+.landing-hero{max-width:1180px;margin:0 auto 18px;padding:72px 8%;text-align:center;background:linear-gradient(135deg,#edf6ff 0%,#f8fbff 58%,#eef8f5 100%)!important;border:0!important;box-shadow:none!important}.landing-kicker{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}.landing-kicker span{padding:7px 14px;border-radius:999px;background:#fff;color:#4564a6;font-size:13px;font-weight:600;box-shadow:0 3px 12px #3157dc12}.landing-hero h1{margin-bottom:18px;font-size:clamp(34px,5vw,58px);color:#10254a}.landing-hero p{max-width:760px;margin:0 auto 26px;font-size:17px;color:#5c6f8f}.landing-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.landing-actions button{min-width:150px;padding:12px 20px}.landing-sections{max-width:1180px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.landing-sections>div{padding:22px;background:#fff;border:1px solid #e0e7f2;border-radius:14px;box-shadow:0 5px 18px #193c5008}.landing-sections h2{font-size:19px;color:#1d3d79}.landing-sections p{margin:0;color:#60728f}@media(max-width:720px){.landing-hero{padding:48px 20px}.landing-sections{grid-template-columns:1fr}}
+.landing-hero{min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;max-width:none;margin:0;padding:86px 24px 96px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#ffffff 0,#f7fbff 30%,transparent 62%),linear-gradient(135deg,#e8f5ff 0%,#f6fbff 53%,#edf6ff 100%)!important;border-radius:0!important}.landing-hero:before,.landing-hero:after{content:'';position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}.landing-hero:before{width:420px;height:420px;left:-160px;bottom:-190px;background:#b7dcf655}.landing-hero:after{width:520px;height:520px;right:-210px;top:-220px;background:#dbeeff88}.landing-hero>*{position:relative;z-index:1}.landing-kicker{margin-bottom:28px}.landing-kicker span{padding:9px 18px;background:#ffffffd9;color:#3968b6;border:1px solid #dce9fa;box-shadow:0 8px 24px #5188c414;font-size:14px}.landing-hero h1{margin:0 0 22px;color:#132c52;font-size:clamp(38px,5.4vw,68px);line-height:1.24;letter-spacing:1px;text-shadow:0 5px 24px #9ab7d522}.landing-hero p{margin:0 auto 34px;max-width:760px;color:#627795;font-size:18px;line-height:1.9}.landing-actions button{min-width:176px;padding:14px 24px;border-radius:999px;border:1px solid #9bbde8;background:#fff;color:#3567b8;font-size:16px;box-shadow:0 7px 18px #3972b319}.landing-actions .go{background:linear-gradient(135deg,#5b9be8,#4773d5)!important;color:#fff;border-color:transparent;box-shadow:0 10px 24px #4773d544}.landing-sections{max-width:1160px;margin:-34px auto 44px;position:relative;z-index:2}.landing-sections>div{padding:24px 26px;background:#ffffffed;border:1px solid #dbe8f7;border-radius:16px;box-shadow:0 12px 30px #315b8512}.landing-sections h2{margin-bottom:10px;color:#234d87}.landing-sections p{line-height:1.85}@media(max-width:720px){.landing-hero{min-height:520px;padding:64px 20px 90px}.landing-hero p{font-size:16px}.landing-sections{margin:0 16px 28px}}
+#noticeBar{display:none!important}
+.landing-hero{width:100vw;min-height:calc(100vh - 86px);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-bottom:0;padding-top:clamp(72px,11vh,132px);padding-bottom:clamp(72px,11vh,132px)}
+main:has(.landing-hero){padding-top:0!important}
+main:has(.landing-hero)>div.grid{display:none!important}
+.product-story,.manual-guide,.manual-extra{display:none!important}.product-intro-new{max-width:1160px;margin:0 auto 80px}.intro-title{text-align:center;padding:80px 20px 58px}.intro-title span,.intro-feature small,.intro-flow>span{color:#4773d5;font-weight:700;letter-spacing:2px}.intro-title h2{margin:10px 0 14px;color:#142d53;font-size:clamp(30px,4vw,48px)}.intro-title p{margin:0;color:#6b7f9b;font-size:18px}.intro-feature{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin:24px 0;padding:70px 7%;border:1px solid #dce8f6;border-radius:24px;background:#fff;box-shadow:0 15px 38px #315b8510}.intro-feature.reverse{background:#f5f9ff}.intro-feature.reverse>div:first-child{order:2}.intro-feature h3{margin:12px 0 16px;color:#142d53;font-size:30px}.intro-feature p{color:#6b7f9b;font-size:17px;line-height:1.9}.intro-feature ul{padding-left:20px;color:#4773d5;line-height:2}.intro-shot{padding:20px;border:1px solid #d6e3f3;border-radius:18px;background:#f8fbff;box-shadow:0 12px 25px #315b8514}.shot-bar{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #e0eaf5;color:#193b70;font-weight:700}.shot-bar b{color:#4773d5;font-size:13px}.shot-screen{display:flex;justify-content:space-around;align-items:center;margin:24px 0;padding:24px 12px;border-radius:10px;background:#eaf2ff;color:#4773d5}.shot-screen strong{font-size:22px}.shot-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shot-actions b{padding:13px;text-align:center;border:1px solid #dce8f6;border-radius:8px;background:#fff;color:#4e6687}.shot-actions .sel,.shot-actions .wide{background:#4773d5;color:#fff;border-color:#4773d5}.shot-actions .wide{grid-column:1/-1}.chart-grid{height:220px;margin:20px 0;position:relative;background:linear-gradient(#dce7f3 1px,transparent 1px),linear-gradient(90deg,#dce7f3 1px,transparent 1px);background-size:20% 20%}.chart-grid i{position:relative;z-index:1;display:inline-block;width:17px;height:17px;margin:105px 7% 0 4%;border:3px solid #e3534c;border-radius:50%;background:#fff}.shot-caption{color:#5e7595;font-size:13px}.shot-report p{display:flex;justify-content:space-between;padding:18px 4px;margin:0;border-bottom:1px solid #e0eaf5;color:#5e7595}.shot-report p strong{color:#4773d5}.intro-flow{margin:26px 0 50px;padding:46px 20px;text-align:center;border:1px solid #dce8f6;border-radius:22px;background:#edf5ff}.intro-flow div{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;color:#193b70;font-weight:600}.intro-flow b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#4773d5;color:#fff}.intro-flow em{color:#9ab0cf;font-style:normal;font-size:22px}@media(max-width:780px){.product-intro-new{margin:0 16px 50px}.intro-title{padding:52px 12px 34px}.intro-feature{grid-template-columns:1fr;gap:30px;padding:38px 24px}.intro-feature.reverse>div:first-child{order:0}.intro-feature h3{font-size:26px}}
+.feature-showcase{display:none!important}
+.product-intro-new .intro-title{animation:homeFade .8s ease both}.product-intro-new .intro-feature{animation:homeSlide .8s ease both;animation-timeline:view();animation-range:entry 0% cover 32%}.product-intro-new .intro-feature:nth-of-type(3){animation-delay:.12s}.product-intro-new .intro-feature:nth-of-type(4){animation-delay:.2s}.intro-shot{transition:transform .35s ease,box-shadow .35s ease}.intro-feature:hover .intro-shot{transform:translateY(-8px) rotate(.4deg);box-shadow:0 20px 38px #4773d526}.shot-actions b{transition:transform .2s ease,background .2s ease}.shot-actions b:hover{transform:translateY(-3px)}.shot-screen strong{animation:screenPulse 2.8s ease-in-out infinite}.chart-grid i{animation:pointPop 1.8s ease-in-out infinite alternate}.chart-grid i:nth-child(2){animation-delay:.2s}.chart-grid i:nth-child(3){animation-delay:.4s}.chart-grid i:nth-child(4){animation-delay:.6s}.chart-grid i:nth-child(5){animation-delay:.8s}.shot-report p{transition:background .25s ease,padding-left .25s ease}.shot-report p:hover{background:#eef5ff;padding-left:12px}.intro-flow b{animation:flowPulse 2s ease-in-out infinite}.intro-flow b:nth-of-type(2){animation-delay:.25s}.intro-flow b:nth-of-type(3){animation-delay:.5s}.intro-flow b:nth-of-type(4){animation-delay:.75s}@keyframes homeFade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes homeSlide{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}@keyframes screenPulse{0%,100%{opacity:1}50%{opacity:.62}}@keyframes pointPop{from{transform:scale(.8);box-shadow:0 0 0 0 #e3534c22}to{transform:scale(1.18);box-shadow:0 0 0 8px #e3534c00}}@keyframes flowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12);box-shadow:0 7px 16px #4773d544}}@supports not (animation-timeline:view()){.product-intro-new .intro-feature{animation:homeSlide .8s ease both}}
+.shot-chart .chart-grid{height:250px;margin:26px 0 12px;background:linear-gradient(#d5e2f0 1px,transparent 1px),linear-gradient(90deg,#d5e2f0 1px,transparent 1px);background-size:20% 20%;border-left:2px solid #b9cce2;border-bottom:2px solid #b9cce2}.shot-chart .chart-grid:before{content:'125　　 250　　 500　　 1k　　 2k　　 4k　　 8k';position:absolute;top:-24px;left:0;right:0;color:#607a9b;font-size:10px;white-space:pre}.shot-chart .chart-grid:after{content:'-10　　 0　　 20　　 40　　 60　　 80　　 100　　 120';position:absolute;left:-8px;top:4px;transform:translateX(-100%);width:42px;color:#607a9b;font-size:9px;line-height:2.45;white-space:normal}.shot-chart .chart-grid i{position:absolute;z-index:1;display:grid;place-items:center;width:22px;height:22px;margin:0;border:0;border-radius:0;background:transparent;color:#d6534b;font-size:25px;font-style:normal;animation:pointPop 1.8s ease-in-out infinite alternate}.shot-chart .chart-grid i:before{content:'○'}.shot-chart .chart-grid i:nth-child(1){left:8%;top:42%}.shot-chart .chart-grid i:nth-child(2){left:25%;top:36%}.shot-chart .chart-grid i:nth-child(3){left:42%;top:51%}.shot-chart .chart-grid i:nth-child(4){left:59%;top:47%}.shot-chart .chart-grid i:nth-child(5){left:76%;top:61%}.shot-chart .chart-grid i:nth-child(6){left:91%;top:54%}.shot-chart .shot-caption{font-size:12px;color:#d6534b}
+.shot-console{padding:0;min-height:390px;background:#fff url('assets-audiometry-console.png') center/cover no-repeat;overflow:hidden}.shot-console>*{display:none}.shot-console:after{content:'平台真实界面截图 · 测听控制台';display:block;margin-top:365px;padding:10px 16px;background:#ffffffdf;color:#4773d5;font-size:13px;font-weight:700}
+.shot-chart{height:auto;min-height:0;aspect-ratio:2247/1140;padding:0;position:relative;background:#fff url('assets-audiometry-chart-result.png') center/100% 100% no-repeat;overflow:hidden}.shot-chart>*{display:none}.shot-chart:after{content:'平台真实界面截图 · 已完成测听结果';position:absolute;left:0;right:0;bottom:0;padding:9px 16px;background:#ffffffdf;color:#4773d5;font-size:13px;font-weight:700}
+.home-use{display:block;margin:28px auto 0;min-width:180px;padding:13px 28px;border:0;border-radius:999px;font-size:17px;box-shadow:0 10px 24px #4773d544;transition:transform .25s ease,box-shadow .25s ease}.home-use:hover{transform:translateY(-4px);box-shadow:0 16px 30px #4773d555}
+.landing-hero{isolation:isolate;background:radial-gradient(circle at 18% 28%,#d8edff 0 9%,transparent 28%),radial-gradient(circle at 82% 70%,#dceeff 0 10%,transparent 30%),linear-gradient(135deg,#f8fcff,#edf6ff 52%,#f8fbff)!important}.landing-hero:before{width:520px;height:520px;left:50%;top:18%;background:linear-gradient(135deg,#fff9,#b9dcff55);animation:orbFloat 9s ease-in-out infinite}.landing-hero:after{width:300px;height:300px;right:10%;bottom:8%;background:#c8e3ff55;animation:orbFloat 7s ease-in-out -2s infinite}.landing-kicker span{transition:transform .25s ease,box-shadow .25s ease}.landing-kicker span:hover{transform:translateY(-4px);box-shadow:0 10px 24px #4773d526}.landing-hero h1{font-weight:800;letter-spacing:2px;text-wrap:balance}.landing-hero h1:after{content:'';display:block;width:90px;height:5px;margin:28px auto 0;border-radius:999px;background:linear-gradient(90deg,#4773d5,#9bc7f6)}.landing-actions button{transition:transform .25s ease,box-shadow .25s ease}.landing-actions button:hover{transform:translateY(-4px);box-shadow:0 14px 28px #4773d544}.product-intro-new,.feature-showcase{position:relative}.product-intro-new:before{content:'声研室';position:absolute;right:4%;top:40px;color:#4773d508;font-size:120px;font-weight:800;pointer-events:none}.intro-feature,.feature-row{transition:transform .35s ease,box-shadow .35s ease}.intro-feature:hover,.feature-row:hover{transform:translateY(-5px);box-shadow:0 22px 46px #315b8520}.shot-console{box-shadow:0 18px 38px #315b8530}.intro-flow{position:relative;overflow:hidden}.intro-flow:before{content:'';position:absolute;left:8%;right:8%;top:84px;height:2px;background:#c7d9ef;z-index:0}.intro-flow>div{position:relative;z-index:1}@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(18px,-18px,0) scale(1.06)}}
+.manual-guide{max-width:1160px;margin:0 auto 64px;padding:52px 6%;background:#fff;border:1px solid #dce8f6;border-radius:22px;box-shadow:0 14px 36px #315b8512}.manual-title{text-align:center;margin-bottom:30px}.manual-title span{color:#4773d5;font-weight:700;letter-spacing:2px}.manual-title h2{margin:8px 0 10px;color:#142d53;font-size:clamp(26px,3vw,38px)}.manual-title p{margin:0;color:#6b7f9b}.manual-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}.manual-overview article{padding:22px;border-radius:14px;background:#f5f9ff;border:1px solid #e0ebf8}.manual-overview b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4773d5;color:#fff}.manual-overview h3{margin:14px 0 8px;color:#193b70}.manual-overview p{margin:0;color:#6b7f9b;line-height:1.8}.manual-details{border-top:1px solid #e3edf8}.manual-details details{margin:0;border-bottom:1px solid #e3edf8}.manual-details summary{padding:18px 4px;color:#193b70;font-size:17px}.manual-details p{margin:0;padding:0 4px 18px;color:#6b7f9b;line-height:1.9}.manual-details kbd{padding:3px 9px;border:1px solid #c9d8ee;border-radius:6px;background:#f3f7fd;color:#315db2;font-family:inherit;font-weight:700}@media(max-width:720px){.manual-guide{margin:0 16px 40px;padding:36px 20px}.manual-overview{grid-template-columns:1fr}}
+.landing-kicker span,.landing-hero h1,.landing-hero p,.landing-actions,.story-heading,.story-grid article,.manual-guide,.manual-extra{animation:riseIn .7s cubic-bezier(.2,.75,.3,1) both}.landing-kicker span:nth-child(2){animation-delay:.08s}.landing-kicker span:nth-child(3){animation-delay:.16s}.landing-kicker span:nth-child(4){animation-delay:.24s}.landing-hero h1{animation-delay:.12s}.landing-hero p{animation-delay:.2s}.landing-actions{animation-delay:.28s}.story-grid article:nth-child(2){animation-delay:.1s}.story-grid article:nth-child(3){animation-delay:.2s}.manual-overview article,.manual-extra article{transition:transform .25s ease,box-shadow .25s ease}.manual-overview article:hover,.manual-extra article:hover{transform:translateY(-5px);box-shadow:0 14px 28px #4773d51c}.manual-details details{transition:background .2s ease}.manual-details details[open]{background:#f7faff}.manual-details summary{transition:color .2s ease}.manual-details summary:hover{color:#4773d5}@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.manual-extra{max-width:1160px;margin:0 auto 64px;padding:42px 6%;background:linear-gradient(135deg,#edf5ff,#fff);border:1px solid #dce8f6;border-radius:22px;box-shadow:0 14px 36px #315b8512}.manual-extra>div:first-child{text-align:center}.manual-extra span{color:#4773d5;font-weight:700;letter-spacing:2px}.manual-extra h2{margin:8px 0 10px;color:#142d53}.manual-extra p{color:#6b7f9b;line-height:1.85}.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.extra-grid article{padding:22px;background:#fff;border:1px solid #e0ebf8;border-radius:14px}.extra-grid article>b{color:#193b70;font-size:18px}@media(max-width:720px){.manual-extra{margin:0 16px 40px;padding:34px 20px}.extra-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.feature-showcase{max-width:1160px;margin:0 auto 80px}.showcase-head{text-align:center;padding:70px 20px 48px}.showcase-head span{color:#4773d5;font-weight:700;letter-spacing:2px}.showcase-head h2{margin:10px 0;color:#142d53;font-size:clamp(30px,4vw,48px)}.showcase-head p{margin:0;color:#6b7f9b;font-size:18px}.feature-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;min-height:410px;padding:64px 7%;margin-bottom:24px;border:1px solid #dce8f6;border-radius:24px;background:#fff;box-shadow:0 15px 38px #315b8510}.feature-row.reverse{background:#f5f9ff}.feature-row.reverse .feature-copy{order:2}.feature-copy em{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#eaf2ff;color:#4773d5;font-style:normal;font-weight:700}.feature-copy h3{margin:18px 0 14px;color:#142d53;font-size:30px}.feature-copy p{color:#6b7f9b;font-size:17px;line-height:1.9}.feature-copy strong{display:block;margin-top:20px;color:#4773d5;line-height:1.8}.screen-mock{padding:22px;border:1px solid #d5e2f3;border-radius:18px;background:#f8fbff;box-shadow:0 12px 26px #315b8514}.mock-top{display:flex;justify-content:space-between;gap:10px;padding-bottom:16px;border-bottom:1px solid #e1eaf5;color:#1d3d70;font-weight:700}.mock-top span{color:#4773d5;font-size:14px}.mock-wave{height:140px;margin:22px 0;background:linear-gradient(180deg,transparent 49%,#d9e5f5 50%,transparent 51%),linear-gradient(90deg,transparent 49%,#d9e5f5 50%,transparent 51%);position:relative}.mock-wave:after{content:'';position:absolute;inset:32% 8%;border-top:4px solid #4773d5;border-radius:50%;transform:rotate(-4deg)}.mock-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mock-buttons b{padding:13px;text-align:center;border-radius:8px;background:#fff;color:#4e6687;border:1px solid #dce8f6}.mock-buttons .active{grid-column:1/-1;background:#4773d5;color:#fff}.mock-chart{min-height:260px}.mock-chart .mock-top{margin-bottom:20px}.mock-chart{position:relative}.mock-chart:after{content:'';position:absolute;left:12%;right:8%;top:54%;height:3px;background:#d3dfef;box-shadow:0 -55px #d3dfef,0 55px #d3dfef}.mock-chart i{position:relative;z-index:1;display:inline-block;width:15px;height:15px;margin:90px 9% 0 0;border:3px solid #e3534c;border-radius:50%}.mock-legend{margin-top:25px;color:#5e7595;font-size:13px}.report-mock{padding-bottom:10px}.report-line{display:flex;justify-content:space-between;padding:20px 4px;border-bottom:1px solid #e1eaf5;color:#5e7595}.report-line span{color:#4773d5;font-weight:700}@media(max-width:780px){.feature-showcase{margin:0 16px 50px}.feature-row{grid-template-columns:1fr;gap:28px;padding:38px 24px}.feature-row.reverse .feature-copy{order:0}.showcase-head{padding:48px 16px 30px}.feature-copy h3{font-size:26px}}
+.product-story{max-width:1160px;margin:0 auto 64px;padding:0;background:transparent;border:0;box-shadow:none}.story-heading{padding:42px 8%;text-align:center;background:#fff;border:1px solid #dce8f6;border-radius:20px;box-shadow:0 12px 30px #315b8512}.story-heading span{color:#4773d5;font-weight:700;letter-spacing:2px}.story-heading h2{margin:8px 0 12px;color:#142d53;font-size:clamp(26px,3vw,38px)}.story-heading p{margin:0;color:#6b7f9b;font-size:17px}.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}.story-grid article{min-height:245px;padding:30px 26px;border:1px solid #dce8f6;border-radius:20px;background:#fff;box-shadow:0 12px 30px #315b8512}.story-grid i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#eaf2ff;color:#4773d5;font-style:normal;font-weight:700}.story-grid h3{margin:20px 0 10px;color:#193b70;font-size:21px}.story-grid p{margin:0;color:#6b7f9b;line-height:1.85}.story-how{margin-top:22px;padding:34px 26px;background:#f4f8ff;border:1px solid #dce8f6;border-radius:20px;text-align:center}.story-how h2{margin-bottom:22px;color:#193b70;font-size:24px}.story-how>div{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;color:#617897}.story-how b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#4773d5;color:#fff}.story-how span{font-weight:600}@media(max-width:720px){.product-story{margin:0 16px 40px}.story-heading{padding:34px 20px}.story-grid{grid-template-columns:1fr}.story-grid article{min-height:auto}}
+.chart-first .machine-actions:before{display:none}
+.chart-first .machine-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.chart-first .machine-actions:before{flex-basis:100%}.chart-first .machine-actions .control-label{white-space:nowrap}.chart-first .machine-actions .shortcut-hint{flex-basis:100%;white-space:nowrap}.chart-first .machine-actions button.go,.chart-first .machine-actions button:last-child{flex-basis:100%;width:100%}
+</style><style>
+.prep h4{margin:16px 0 8px;font-size:14px;color:#18263d}
+.prep h4 small{font-weight:400;color:#728098}
+.prep label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px;color:#42536c;line-height:1.55;cursor:pointer}
+.prep input[type=checkbox]{width:17px;min-width:17px;min-height:17px;margin-top:3px}
+.prep .crit{background:#fff6e8;border:1px solid #f3d5a5;border-radius:9px;padding:11px 13px;margin:10px 0}
+.prep .crit.bad{background:#ffeceb;border-color:#f2b3ae}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;background:#e4f7ed;color:#156b49}
+.badge.warn{background:#fff0d8;color:#8a570a}.badge.bad{background:#ffe6e4;color:#b32a24}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e8edf4;padding:6px 8px;text-align:left}
+th{background:#f6f8fc;color:#47556d;font-weight:600}
+.scroll{max-height:280px;overflow:auto}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.rulebox{background:#f3f7ff;border-left:3px solid #375fe6;padding:10px 13px;border-radius:0 7px 7px 0;font-size:13px;color:#334b74;line-height:1.6}
+@media(max-width:760px){.plat{grid-template-columns:1fr}}
+.qz h4{margin:14px 0 8px;font-size:14px;color:#18263d}
+.qz-item{border:1px solid #e5ebf3;border-radius:9px;padding:10px 12px;margin:8px 0;background:#fbfcfe}
+.qz-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px;color:#18263d}
+.qz-head small{color:#728098;font-weight:400}
+.qz-q{font-size:13px;color:#42536c;margin:4px 0 7px;line-height:1.45}
+.qz-opts{display:flex;flex-wrap:wrap;gap:6px}
+.qz-opts button{min-height:34px;padding:5px 10px;font-size:12.5px;text-align:left;line-height:1.35}
+.qz-opts button.ok{background:#e4f7ed;color:#156b49;border-color:#a9dfc6}
+.qz-opts button.no{background:#ffeceb;color:#b32a24;border-color:#f2b3ae}
+.qz-fb{font-size:12px;color:#64748b;margin-top:5px}
+.qz-fb.good{color:#156b49}.qz-fb.mid{color:#8a570a}.qz-fb.bad{color:#b32a24}
+.gate{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;font-size:13px;margin:8px 0}
+.gate>span{color:#42536c;white-space:nowrap}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button{min-height:32px;padding:4px 10px;font-size:12.5px}
+.seg button.on{background:#375fe6;color:#fff;border-color:#375fe6}
+.seg button.on.bad{background:#d8453c;border-color:#d8453c}
+.qz details,.rule-qz details{margin-top:5px}
+.qz summary,.rule-qz summary{font-size:12px;color:#728098}
+.qz summary:hover,.rule-qz summary:hover{color:#2951d1}
+.rule-qz{margin:10px 0}
+.rule-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #edf0f6;font-size:13px}
+.rule-row .cl{font:600 11px monospace;color:#728098;background:#f1f4f9;padding:2px 5px;border-radius:4px}
+.rule-row .qq{color:#334b74;flex:1;min-width:170px}
+.rule-row button{min-height:30px;padding:3px 8px;font-size:12px}
+.rule-row button.ok{background:#e4f7ed;color:#156b49;border-color:#a9dfc6}
+.rule-row button.no{background:#ffeceb;color:#b32a24;border-color:#f2b3ae}
+.rule-row small{display:block;flex-basis:100%;margin:0 0 0 42px}
+@media(max-width:600px){.gate{grid-template-columns:1fr}.rule-row .qq{flex-basis:100%}.rule-row small{margin-left:0}}
+/* 考核要点：一页一题，极简 */
+.kps{max-width:680px;margin:0 auto}
+.kpdots{display:flex;gap:5px;justify-content:center;margin:0 0 16px}
+.kpdots button{width:24px;height:5px;min-width:0;min-height:5px;padding:0;border:0;border-radius:3px;background:#dce5ef}
+.kpdots button.done{background:#a8bff8}.kpdots button.on{background:#375fe6}
+.kp-card{padding:26px 28px}
+.kp-card h2{font-size:20px;margin:0 0 14px}
+.kp-q{font-size:15px;color:#47556d;margin:0 0 14px}
+.kp-gate{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0}
+.kp-gate label{display:block;font-size:12px;color:#64748b}
+.kp-gate select,.kp-gate .seg{width:100%;margin-top:4px}
+.kp-gate .seg button{flex:1;min-height:36px;padding:4px 6px;font-size:13px}
+.kp-opts{display:grid;gap:8px}
+.kp-opts button{width:100%;text-align:left;min-height:46px;padding:10px 14px;font-size:14px;line-height:1.45}
+.kp-opts button.ok{background:#e6f7ef;color:#126646;border-color:#a7dfc5}
+.kp-opts button.no{background:#ffecea;color:#b32a24;border-color:#f1b6b0}
+.kp-fb{font-size:13px;margin:14px 0 0}
+.kp-fb.good{color:#126646}.kp-fb.mid{color:#8a570a}.kp-fb.bad{color:#b32a24}
+.kp-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.kp-nav .go{margin-left:auto;min-width:160px}
+@media(max-width:600px){.kp-gate{grid-template-columns:1fr}.kp-card{padding:18px}.kp-opts button{font-size:13.5px}}
+/* 患者端：听力解读与康复引导 */
+main[data-page=patient]{max-width:1120px;padding:20px 18px 60px}
+.pt-wrap{max-width:1040px;margin:0 auto}
+.pt-steps{display:flex;gap:8px;margin:14px 0 20px;flex-wrap:wrap}
+.pt-steps button{flex:1;min-width:150px;text-align:left;padding:9px 13px;min-height:52px;font-size:14px}
+.pt-steps button small{display:block;font-size:12px;color:#728098}
+.pt-steps button.on{background:#375fe6;color:#fff;border-color:#375fe6}
+.pt-steps button.on small{color:#dbe6ff}
+.pt-hero{background:#eef5ff;border:1px solid #d8e4fb;border-radius:14px;padding:22px 26px;margin-bottom:18px}
+.pt-hero h1{font-size:26px;margin:0 0 8px}
+.pt-hero p{margin:0;font-size:14px;color:#4b5f7a}
+.pt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pt-grid>section{padding:18px 20px}
+.pt-case b{display:block;font-size:16px;margin-bottom:4px}
+.pt-case p{margin:4px 0 10px;font-size:13px;line-height:1.6}
+.pt-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.pt-kv>section{padding:12px 14px;text-align:center}
+.pt-kv small{display:block;font-size:12px}.pt-kv b{font-size:22px;display:block;margin:2px 0}
+.pt-tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;background:#e6f6ee;color:#126646}
+.pt-tag.warn{background:#fff2d9;color:#8a570a}.pt-tag.bad{background:#ffe8e5;color:#b32a24}
+.pt-chart{background:#fff;border:1px solid #e8ecf3;border-radius:10px;padding:10px}
+.pt-chart svg{width:100%;max-width:470px;height:auto;display:block;margin:0 auto}
+.pt-input{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.pt-input label{font-size:12px;color:#64748b;text-align:center}
+.pt-input select{width:100%;min-height:36px;padding:2px;font-size:13px;margin-top:3px}
+.pt-note{background:#f3f7ff;border-left:3px solid #375fe6;padding:10px 13px;border-radius:0 7px 7px 0;font-size:13px;color:#334b74;line-height:1.65;margin:10px 0}
+.pt-warn{background:#fff5e8;border-left:3px solid #e6982e;padding:10px 13px;border-radius:0 7px 7px 0;font-size:13px;color:#7a4a10;line-height:1.65;margin:10px 0}
+.pt-list{margin:8px 0;padding-left:20px;font-size:14px;color:#42536c;line-height:1.85}
+.pt-opts{display:grid;gap:8px;margin:10px 0}
+.pt-opts button{text-align:left;min-height:44px;padding:9px 13px;font-size:14px}
+.pt-opts button.on{background:#eef2ff;border-color:#375fe6;color:#3157dc}
+.pt-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.pt-nav .go{margin-left:auto;min-width:150px}
+.pt-disclaimer{font-size:12px;color:#728098;margin-top:18px;text-align:center}
+@media(max-width:760px){.pt-grid{grid-template-columns:1fr}.pt-kv{grid-template-columns:1fr 1fr}.pt-steps button{min-width:120px;font-size:13px}.pt-input{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><div id="top"><header><b id="brand">∿　声研室　<small style="color:#acd8cd">学生端</small></b><nav id="nav" class=row></nav></header><div id="path"></div></div><div id="noticeBar" style="text-align:center;background:#fff4dc;color:#72532d;font-size:13px">教学模拟 · 依据 GB/T 16296.1—2018 / ISO 8253-1:2010 · 普通设备未经校准，严禁用于真人听力检测</div><main id="app"></main><footer><div id="legal">本系统为教学模拟工具，所有虚拟病例、听阈数值、掩蔽判断规则均为课程练习用示例，不构成诊断意见。电脑、手机及普通耳机未经听力计校准，页面播放的任何声音的音量不能等同于 dB HL，严禁用于真人听力检测或听力评估。练习记录仅保存在本机浏览器，涉及真实学生信息时请遵守学校数据管理规定。</div></footer><dialog id="pop"></dialog><div role=status id="msg"></div>
+<script>const CONFIG={standard:'GB/T 16296.1—2018 / ISO 8253-1:2010',cases:[
+['正常听力','流程与记录','22 岁 · 女 · 学生','想了解自己的听力。','无明显噪声接触史',[10,10,10,10,15,15],[10,10,5,15,10,15],[5,5,5,10,10],[5,5,5,10,10]],
+['噪声切迹','观察 4 kHz 切迹','38 岁 · 男 · 车间工人','在车间里常听不清同事说话。','长期噪声接触',[10,10,10,20,45,40],[10,15,15,20,50,45],[5,5,10,15,35],[5,5,10,15,40]],
+['老年性高频下降','高频斜坡','71 岁 · 女 · 退休教师','孙女说话我常听不清。','无明确耳毒性用药史',[15,15,20,30,50,60],[20,20,25,35,55,65],[10,10,15,25,45],[15,15,20,30,50]],
+['单侧重度听力损失','交叉听觉与掩蔽','46 岁 · 男 · 职员','右耳听不清有半年了，打电话总换左耳。','无明确家族史',[70,75,80,80,85,85],[10,10,10,15,15,15],[65,70,75,75,80],[5,5,10,10,15]]],
+reactionModel:[.9,.35,0,.03,.03],masking:{acCriterion:40,iaSim:40,overMask:30,step:5,tol:10},tone:{min:1,max:2},weights:[10,10,10,10,8,8,20,12,12,10],seconds:900}
+const $=id=>document.getElementById(id),C=CONFIG.cases,F=[250,500,1000,2000,4000,8000,125],
+M=['教学模式','自主练习','模拟考核'],S=['考核要点','初步熟悉','气导测听','骨导测听','掩蔽决策','掩蔽复测','听力图核对','提交评分'],
+N=['环境与设备核查','受试者准备','指导语','换能器佩戴','测试音发送','初步熟悉','阈值搜寻','掩蔽判断与操作','听力图记录','复测与可靠性判断'],
+W=CONFIG.weights,CLAUSE=['4.6、11.1、4.3','5.1、4.5','5.2','5.3','6.2.1','6.2.2','6.2.3.2、6.2.4.2','6.2.3.2、6.2.3.3','第 10 章、表 1','6.2.3.2 第 3 步、6.2.4.2'],
+A=['需要对侧掩蔽','暂不需要掩蔽','信息不足，需补充测试'],
+B=['测试耳该频率未掩蔽气导听阈 ≥40 dB HL（国标 6.2.3.2 判定依据）','双耳气导差 ≥40 dB（辅助参考）','气骨导差 ≥10 dB（辅助参考）','换能器与交叉听觉','其他条件'],
+T=['窄带噪声','白噪声','纯音'],K='soundLabGB1',
+PREP=[
+{k:'env',title:'环境与设备核查',items:[
+['noise','环境声压级不超过国标第 11 章 1/3 倍频带最大允许环境声压级 Ls,max（压耳式耳机查表 2；其他耳机按表 3 平均声衰减修正；若最小测试听阈级非 0 dB，表值应加上该级）'],
+['noiseCond','噪声在受试者不在场、受试者头部位置测量；使用 IEC 61672-1 声级计与 IEC 61260 滤波器，噪声级至少比所测声压级低 6 dB'],
+['cal','听力计按 GB/T 7341.1 制造并按 ISO 389 相关部分校准，处于校准有效期内'],
+['daily','每日使用前完成基本功能检查，发现异常停止使用并送检'],
+['view','测试人员能清楚看到受试者，但受试者看不到听力计键盘操作与给声；双方坐得舒适、室温适宜、测听室充分通风']]},
+{k:'subject',title:'受试者准备',items:[
+['arrive','受试者测试前 5 min 来到测试室'],
+['oto','由合格人员完成耳镜检查；耵聍堵塞已除去并视情况延迟测听；外耳道可能塌陷时已采取措施'],
+['noiseExp','已询问测听前明显噪声暴露，如有已在报告中注明'],
+['fatigue','注意避免受试者过度疲劳（测试进行 20 min 后未休息，可靠结果更难获得）']]},
+{k:'instruction',title:'对受试者的指导（五项内容）',items:[
+['how','a）怎样作出反应（按下/松开信号按钮，或举起/放下手或手指）'],
+['soft','b）在任一耳听到不管多么轻微的纯音时，都要作出反应'],
+['immediate','c）听到纯音立即作出反应，不再听到时立即停止反应'],
+['tone','d）已说明纯音的一般音调序列'],
+['first','e）已告知先测试哪一侧耳'],
+['confirm','指导后询问是否明白；告知有任何不适可中断测试；嘱避免不必要活动以防额外噪声']]},
+{k:'transducer',title:'换能器佩戴',items:[
+['remove','摘下眼镜、头饰，必要时摘下助听器'],
+['hair','尽可能将耳机与头之间的头发拨开'],
+['place','由测试人员为受试者佩戴在正确位置，并告知此后不要碰触换能器'],
+['port','耳机声孔正对耳道入口']]}
+];
+/* 考核要点独立页：每题 3 个相近选项（仅差一个条件或数值），选项 [文本, 得分, 反馈] */
+const QUIZ=[
+{k:'env',title:'环境与设备核查',q:'开测前环境与设备应达到哪些条件？',opts:[
+ ['噪声达 Ls,max · 校准有效 · 每日功能检查通过',10,'✓ 三项齐备，允许开测'],
+ ['噪声达 Ls,max · 校准有效 · 未做每日功能检查',5,'△ 漏每日功能检查'],
+ ['噪声达 Ls,max · 校准过期 · 每日功能检查通过',0,'✗ 校准过期属关键违规，不得开测']]},
+{k:'subject',title:'受试者准备',q:'受试者入室准备，哪项符合国标？',opts:[
+ ['提前 5 min · 耳镜 · 问噪声暴露 · 避免疲劳',10,'✓ 四项齐备'],
+ ['提前 5 min · 耳镜 · 问噪声暴露 · 未控疲劳',5,'△ 漏疲劳控制'],
+ ['提前 5 min · 耳镜 · 未问噪声暴露 · 避免疲劳',0,'✗ 漏噪声暴露询问与注明']]},
+{k:'instruction',title:'指导语',q:'指导语需交代哪些内容？',opts:[
+ ['反应方式 · 极轻也反应 · 立即起停 · 音调序列 · 先测耳',10,'✓ 五项齐备'],
+ ['反应方式 · 极轻也反应 · 立即起停 · 音调序列 · 未告知先测耳',5,'△ 漏“先测哪一侧耳”'],
+ ['反应方式 · 极轻也反应 · 立即起停 · 先测耳 · 未说明音调序列',0,'✗ 漏“说明音调序列”']]},
+{k:'transducer',title:'换能器佩戴',q:'佩戴耳机时哪项操作规范？',opts:[
+ ['摘饰物 · 拨开头发 · 测试人员佩戴 · 声孔对耳道口',10,'✓ 佩戴规范'],
+ ['摘饰物 · 拨开头发 · 受试者自行佩戴 · 声孔对耳道口',5,'△ 未由测试人员核对位置'],
+ ['摘饰物 · 未拨开头发 · 测试人员佩戴 · 声孔对耳道口',0,'✗ 头发间隔会衰减声级']]}
+];
+/* 国标规则要点：相近干扰项，仅差一个数值或条件 */
+const RULEQUIZ=[
+['6.1','先测耳从哪一频率开始？',['1000 Hz','2000 Hz','500 Hz'],'1000 Hz 起，8000 Hz 后回到 500、250 Hz'],
+['6.2.1','测试音连续发送时程？',['1—2 s','1—2 s 等间隔重复','2—3 s'],'1—2 s，间隔改变且不短于给声'],
+['6.2.2','熟悉阶段由清晰可闻级降至无反应后，如何升至有反应？',['20 dB 降、10 dB 升','20 dB 降、20 dB 升','10 dB 降、10 dB 升'],'20 dB 降、10 dB 升'],
+['6.2.3.2','国标上升法：最多 5 次上升中同一声级需几次？',['3 次','2 次','4 次'],'5 升 3 同（简化 3 升 2 同）'],
+['6.2.3.2','对侧掩蔽的国标触发判据？',['任一频率未掩蔽气导 ≥40 dB HL','双耳气导差 ≥40 dB HL','气骨导差 ≥40 dB HL'],'任一频率未掩蔽 ≥40 dB HL 即掩蔽'],
+['第 10 章','右 / 左气导加掩蔽的听力图符号？',['△ / □','○ / □','△ / ×'],'加掩蔽 △ / □，无掩蔽 ○ / ×']
+];
+let db={h:[],p:[],rule:0,method:0},local=true
+try{db=JSON.parse(localStorage.getItem(K))||db}catch{local=false}
+function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch{local=false;toast('本地保存失败，请导出记录')}}
+let mode=0,s,page='home',busy=false,busyUntil=0,tm,audio,filter=-1,sort=0,ear=-1,banana=true,view=0,report,notice=''
+let pt={src:0,step:0,R:[...C[0][5]],L:[...C[0][6]],custom:false,needs:[],visit:-1,goal:-1}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(t,a,c='')=>'<button class="'+c+'" onclick="'+esc(a)+'">'+t+'</button>',row=x=>'<div class=row>'+x+'</div>',map=(a,f)=>a.map(f).join(''),line=(a,b)=>'<div class=line>'+a+'<b>'+b+'</b></div>',stars=n=>'★'.repeat(n)+'☆'.repeat(3-n),time=n=>[Math.floor(n/60),n%60].map(i=>String(i).padStart(2,'0')).join(':'),svg=(x,w=440,h=240)=>'<svg viewBox="0 0 '+w+' '+h+'">'+x+'</svg>',card=x=>'<section>'+x+'</section>',pair=x=>'<div class="grid pair">'+x+'</div>',select=(a,n,fn)=>'<select onchange="'+fn+'">'+map(a,(x,i)=>'<option '+(i==n?'selected':'')+' value="'+i+'">'+x+'</option>')+'</select>'
+function toast(x){$('msg').textContent=x;clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',3200)}
+function modal(x){$('pop').innerHTML=x+'<p>'+btn('关闭',"$('pop').close()")+'</p>';$('pop').showModal()}
+function profile(){modal('<h2>学习档案</h2>'+map(['昵称','班级','学号（可选）'],(x,i)=>'<label>'+x+'<input maxlength=24 id=p'+i+' value="'+esc(db.p[i])+'"></label>')+'<p>学习阶段 '+select(['初学','进阶','备考'],db.p[3]||0,'this.dataset.v=this.value')+'</p>'+row(btn('保存','identity(1)','go')+btn('演示身份','identity(0)')))}
+function identity(ok){db.p=ok?[...[0,1,2].map(i=>$('p'+i).value),$('pop').querySelector('select').value]:['演示学生'];save();$('pop').close();draw()}
+
+function nav(){if(page==='home'){$('entryBack')?.remove()}else if(!$('entryBack'))$('brand').insertAdjacentHTML('beforebegin','<button id=entryBack onclick="go(\'home\')" style="margin-right:14px;border:0;background:#eef2ff;color:#3157dc;border-radius:8px;padding:9px 13px;cursor:pointer">← 返回入口</button>');let sw='';
+if(page==='patient'){$('nav').innerHTML=sw+'<details class=nav-more><summary>更多</summary><div>'+btn('听力图解读','go(\'patient\')')+btn('使用说明','ptHelp()')+btn(db.sound?'关闭音效':'开启音效','db.sound=!db.sound;save();nav()')+'</div></details>';return}
+let items=[['考核要点',0],['气导测听',2],['骨导测听',3],['听力图',6],['评分报告',7]];
+ $('nav').innerHTML=sw+map(items,([x,j])=>btn(x,'openModule('+j+')',(page==='run'&&(s.j===j||j===4&&s.j===5)||page==='report'&&j===7)?'on':''))+'<details class=nav-more><summary>更多</summary><div>'+btn('首页',"go('home')")+btn('历史',"filter=-1;go('history')")+btn(db.sound?'关闭音效':'开启音效','db.sound=!db.sound;save();nav()')+btn('帮助','help()')+btn('档案','profile()')+'</div></details>'}
+function openModule(j){if(busy)return;if(!s){if(j===7&&db.h.length)return showReport(0);pendingModule=j;toast('请选择本次训练的病例');return library(mode)}page='run';if(!s.start)s.start=Date.now();if(j===7){if(confirm('提交当前记录并生成报告？未测项目将在报告中显示。'))finish();return}if(j===0&&s.j!==0)s.backJ=s.j;if(j===4)s.step=0;if(j===5)initPlatform();stage(j)}
+let pendingModule=null;
+
+const done=i=>db.h.filter(r=>r.i===i),unlock=i=>true,freq=i=>F[i],title=i=>'病例 0'+(i+1)+' · '+C[i][0]
+function go(p){if(busy)return;if(s&&s.m===2&&p!=='run')return toast('考核中，请完成或交卷');page=p;draw();scrollTo(0,0)}
+function home(){let h=db.h
+return pair('<section class=hero><b>听力学实训　 /　A2</b><br><br><h1>纯音测听与掩蔽<br>虚拟训练系统</h1><p>依据 '+CONFIG.standard+'，练习测听前准备、初步熟悉、国标升降法、对侧掩蔽与听力图记录。</p>'+svg(map(Array.from({length:86},(_,i)=>i),i=>{let d=3+Math.abs(Math.sin(i*.33))*Math.pow(Math.sin(i*.105),4)*36;return '<path stroke="'+(i>58?'#e9a23b':'#375fe6')+'" stroke-width="3" stroke-linecap="round" d="M'+(5+i*5)+' '+(45-d)+'v'+2*d+'"/>'}),440,90)+row(btn('开始练习 →',"go('modes')",'go')+btn('模拟考核','library(2)','hot')+btn('历史记录',"filter=-1;go('history')"))+'<p>4 个病例　·　3 种模式　·　10 项国标评分　·　'+(local?'本地保存':'仅当前页面')+'</p></section>'+card('<h2>学习概况</h2>'+line('已完成病例',C.filter((_,i)=>done(i).some(r=>r.complete)).length+' / 4')+line('最近练习',h[0]?.date||'—')+line('考核最好成绩',Math.max(0,...h.filter(r=>r.m===2).map(r=>r.score))||'—')+line('常见失分项',errors(h)[0]||'—')+'<h3 style="margin-top:24px">病例练习</h3>'+row(map(C,(_,i)=>(i?'—':'')+btn('0'+(i+1),'choose(2,'+i+')','node '+(unlock(i+1)?'on':unlock(i)?'hot':'off'))))+'<p>'+(h.length?'点击节点可自由选择病例。':'还没有练习记录，从病例 01 开始吧。')+'</p>'+ (s?btn('继续 '+title(s.i),"go('run')",'hot'):btn('进入入门教学','choose(0,0)','go'))))}
+function modes(){return '<h2>选择训练模式</h2><div class=grid>'+map(M,(x,i)=>card('<b class=tag>0'+(i+1)+'</b><h2>'+x+'</h2>'+map([['逐步提示国标步骤','不限时，可重试','即时讲解掩蔽依据'],['独立操作，保留过程反馈','正计时，可重试','提交后查看星级与对比'],['仅显示任务与应答','倒计时 15 分钟，自动交卷','提交后统一评分，自由切换模块']][i],v=>'<p>· '+v+'</p>')+btn('进入 →','library('+i+')','go wide')))+'</div>'}
+function library(m){mode=m;sort=0;go('library')}
+function choose(m,i){if(s?.m===2)return;if(m===2&&!unlock(i))return toast('请先完整提交上一例考核');if(s&&!confirm('结束未提交的训练，开始新病例？'))return
+if(m===0)db.rule=1;
+mode=m;ear=-1;view=0;
+const firstEar=C[i][5][2]<=C[i][6][2]?0:1;
+s={m,i,j:0,e:firstEar,f:2,l:40,d:10,log:[],run:[],pts:{},a:-1,b:[],side:-1,noise:0,v:30,step:0,combo:0,max:0,wrong:0,fail:0,orderViol:0,toneErr:0,checks:[],rule:db.rule,
+firstEar,qPage:0,backJ:0,prep:{env:{},subject:{},instruction:{},transducer:{},quiz:{},ruleQuiz:{},envNoise:'ok',calib:'ok',hp:0,hpAdjust:false,pulse:false,pulseNoted:false},violations:[],fam:{step:0,l:40,log:[],minResp:null,ok:false},startLvl:40,lastTh:null,recheck:false,repeat1k:{start:null,retest:null},maskPlan:{key:null,e:null,f:null,trig:[],trigCorrect:false,done:false,expectedMask:null},unreliable:[],relChecked:false,chartChecks:{},chartChecked:false};
+notice='';go('run');if(pendingModule!==null){let j=pendingModule;pendingModule=null;if(j===7)toast('请先进行测听，再提交报告');else openModule(j)}}
+function libraryPage(){let ids=[0,1,2,3],rank=[1,2,2,3];if(sort===1)ids.sort((a,b)=>done(a).length-done(b).length);if(sort===2)ids.sort((a,b)=>(done(b)[0]?.start||0)-(done(a)[0]?.start||0))
+return row('<h2>'+M[mode]+' ・ 病例库</h2>'+select(['难度从低到高','未练习优先','最近练习'],sort,'sort=+this.value;draw()')+btn('更换模式',"go('modes')"))+pair(map(ids,i=>{let r=done(i).find(x=>x.complete);return card('<small>'+stars(rank[i])+'　'+(s?.i===i?'进行中':r?'已完成 '+stars(r.star):'未完成')+'</small><h2>'+title(i)+'</h2>'+C[i][1]+' · 预计 '+[8,10,12,14][i]+' 分钟'+svg(map([0,1],e=>'<polyline fill="none" stroke="'+(e?'#2c63d4':'#d8453c')+'" stroke-width="2" points="'+C[i][5+e].map((v,k)=>(20+k*78)+','+(8+v*.62)).join(' ')+'"/>'),440,74)+btn(mode===2&&!unlock(i)?'待解锁':'开始训练 →','choose(mode,'+i+')',mode===2&&!unlock(i)?'off':'go'))}))}
+
+/* ---------- 国标阈值与频率工具 ---------- */
+const ACSEQ=[2,3,4,5,1,0,6],BCSEQ=[2,3,4,1,0];
+const keys=[0,1].flatMap(t=>ACSEQ.map(f=>10*t+f)).concat([2,3].flatMap(t=>BCSEQ.map(f=>10*t+f)));
+const label=k=>['右气导','左气导','右骨导','左骨导','右气导掩蔽','左气导掩蔽'][Math.floor(k/10)]+' '+(k%10===6?125:F[k%10])+' Hz';
+const key=()=>(s.j===5?40:(s.j===3?20:0))+10*s.e+s.f;
+const ref=(r,k)=>{let t=Math.floor(k/10),f=k%10;if(f===6)f=0;if(t<2)return C[r.i][5+t][f];if(t<4)return C[r.i][7+t-2][f];
+  const bc=C[r.i][7+t-4][f];return bc??Math.max(0,C[r.i][5+t-4][f]-10)};
+const triggerKeys=r=>keys.filter(k=>k<20&&r.pts[k]&&r.pts[k].l>=CONFIG.masking.acCriterion);
+const seqNext=k=>{let t=Math.floor(k/10),f=k%10,seq=t<2?ACSEQ:BCSEQ,i=seq.indexOf(f);return i<0||i>=seq.length-1?null:10*t+seq[i+1]};
+const clamp=v=>Math.max(-10,Math.min(120,v));
+const missing=(r,j)=>keys.filter(k=>(!j||j===1&&k<20||j===2&&k>=20)&&!r.pts[k]);
+function draw(){if(!$('compactStyle')){let st=document.createElement('style');st.id='compactStyle';st.textContent='.machine{padding:8px;border-width:4px}.machine .row{margin:5px 0}.machine .lcd{margin:8px 0;padding:8px}.machine-actions{gap:5px!important}.machine-actions button{min-height:38px;padding:5px 8px}.machine-actions button.go{display:block;flex-basis:100%;margin-top:4px}.machine-actions button:last-child{display:block;flex-basis:100%;background:#e9a23b;color:#352715;font-weight:700}';document.head.appendChild(st)}let compactRun=page==='run'&&s&&[1,2,3].includes(s.j);document.documentElement.style.overflow='';document.body.style.zoom='';let ft=document.querySelector('footer');if(ft)ft.style.display=compactRun?'none':'';$('app').dataset.page=page;nav();routeBar();
+$('brand').innerHTML='<img class="brand-logo" src="logo-ear-wave.png" alt="声研室标志">声研室　<small style="color:#acd8cd">'+(page==='patient'?'患者端':'学生端')+'</small>';
+if($('noticeBar'))$('noticeBar').textContent=page==='patient'?'教学演示原型 · 依据 GB/T 16296.1—2018 与 WHO 2021 听力损失分级 · 示例与解读仅供参考，不构成诊断，请以临床检查为准':'教学模拟 · 依据 GB/T 16296.1—2018 / ISO 8253-1:2010 · 普通设备未经校准，严禁用于真人听力检测';
+ $('app').innerHTML=({patient:patientPage,home,modes,library:libraryPage,run,history:historyPage,report:result})[page]();if($('floatingRecord'))$('floatingRecord').remove();tick()}
+function tick(){if(!s?.start||page!=='run')return;let n=s.m===2?CONFIG.seconds-elapsed():elapsed();if(n<=0&&s.m===2){finish();return}if($('clock')){$('clock').textContent=time(n);$('clock').style.color=s.m===2&&n<60?'red':''}if(busy&&$('busyTip'))$('busyTip').textContent='约 '+Math.max(0,(busyUntil-Date.now())/1000).toFixed(1)+' s 后显示应答'}
+setInterval(tick,500)
+function run(){return '<div class=session>'+row('<h3>'+title(s.i)+'　'+M[s.m]+'</h3><b id=clock></b>'+btn('导出当前过程 JSON',"exportJSON(s,'process')")+(s.start?btn('提前交卷','if(confirm("未完成项目将扣分，确认提交？"))finish()'):'')+(s.m===2&&!s.start?btn('退出',"s=null;go('home')"):''))+'</div>'+(!local?'<div class=tip>本地保存不可用，请随时导出当前过程 JSON，避免关闭页面后丢失记录。</div>':'')+[brief,familiarize,desk,desk,mask,platform,review][s.j]()}
+function jump(j){openModule(j)}
+function stage(j,k){if(busy)return;s.j=j;
+  if(k!=null){s.e=Math.floor(k/10)%2;s.f=k%10}
+  else if(j===2){s.e=s.firstEar;s.f=2}
+  else if(j===3){s.e=1-s.firstEar;s.f=2}
+  s.l=s.recheck&&j===2&&s.repeat1k.start!=null?clamp(s.repeat1k.start-10):s.lastTh!=null&&s.e===(s.lastThEar??s.firstEar)?clamp(s.lastTh-10):s.startLvl;
+  s.run=[];notice='';if(j===6)s.checked=true;draw();scrollTo(0,0)}
+function change(e,f){if(busy)return;if([4,5].includes(s.j))return toast('当前阶段请用掩蔽面板选择测点');if(f<0||f>(s.j===3?4:5))return toast('该频率不可选');if(e===s.e&&f===s.f)return
+  const k=10*e+f,ord=keys.indexOf(k),cur=keys.indexOf(10*s.e+s.f);if(s.m===2&&ord>cur&&s.j>=2)return toast('考核模式须按国标频率顺序：1000→2000→4000→8000→500→250→125 Hz');
+  if(s.m===2&&ord>cur)s.orderViol++;
+  s.e=e;s.f=f;s.l=s.lastTh!=null&&e===(s.lastThEar??s.firstEar)?clamp(s.lastTh-10):s.startLvl;s.run=[];notice='条件已切换，往返计数归零';draw()}
+function inc(d){if(busy)return;let v=s.l+d;if(v>120||v<-10)return toast('模拟范围 −10 至 120 dB HL');s.l=v;draw()}
+function dial(){return '<div class=row><div id=dial style="border-radius:50%;width:52px;height:52px;background:linear-gradient(90deg,#33444a 47%,white 48% 52%,#33444a 53%) top/100% 35% no-repeat,#33444a;transform:rotate('+(s.v*2.25-135)+'deg)"></div><b id=val>'+s.v+' dB</b></div><input aria-label="掩蔽级" type=range min=0 max=120 step=5 value='+s.v+' oninput="if(!busy){s.v=+this.value;$(\'val\').textContent=s.v+\' dB\';$(\'dial\').style.transform=\'rotate(\'+(s.v*2.25-135)+\'deg)\'}" onchange="if(s.j===4&&!busy){s.run=[];draw()}">'}
+
+/* ---------- 考核要点独立页与准入门禁（评分表 1–4 项） ---------- */
+const segBtn=(list,idx,fn,bad)=>map(list,(x,i)=>'<button type=button class="'+(idx===i?'on'+(bad?' bad':''):'')+'" onclick="'+fn+'('+i+')">'+x+'</button>');
+function setEnvNoise(v){s.prep.envNoise=v?'bad':'ok';draw()}
+function setCalib(v){s.prep.calib=v?'bad':'ok';draw()}
+function setHp(v){s.prep.hp=v;draw()}
+function setHpAdjust(v){s.prep.hpAdjust=!v;draw()}
+function setQuiz(g,i){s.prep.quiz[g]=i;draw()}
+function setRuleQuiz(i,c){s.prep.ruleQuiz[i]=c;draw()}
+function prepScoreOf(r,g){
+  let p=r.prep[g]||{},ans=r.prep.quiz?.[g];
+  if(ans!=null){
+    let v=QUIZ.find(x=>x.k===g).opts[ans][1];
+    if(g==='env'&&!(r.prep.envNoise==='bad'||r.prep.calib==='bad')){
+      if(!!r.prep.hpAdjust!==(r.prep.hp===1||r.prep.hp===2))v=Math.max(0,v-4);
+    }
+    return v;
+  }
+  let items=PREP.find(x=>x.k===g).items;
+  return Math.round(10*items.filter(([id])=>p[id]).length/items.length);
+}
+/* ---------- 考核要点：简约 / 详尽，每页最多三题 ---------- */
+
+const questionIds=()=>[...QUIZ.map((_,i)=>i+1),...(db.questionDetail?RULEQUIZ.map((_,i)=>i):[3,4]).map(i=>1+QUIZ.length+i)];
+const questionPages=()=>{let ids=questionIds(),pages=[[0]];for(let i=0;i<ids.length;i+=3)pages.push(ids.slice(i,i+3));return pages};
+const qTotal=()=>questionPages().length;
+function changeQuestionMode(detail){db.questionDetail=detail;s.qPage=0;save();draw()}
+function questionDone(id){return id===0?s.prep.envNoise==='ok'&&s.prep.calib==='ok':id<=QUIZ.length?s.prep.quiz[QUIZ[id-1].k]!=null:s.prep.ruleQuiz[id-1-QUIZ.length]!=null}
+function brief(){let pages=questionPages(),p=Math.min(s.qPage||0,pages.length-1);s.qPage=p;let ids=pages[p],last=p===pages.length-1;
+return '<div class="kps grouped"><div class="question-toolbar"><div><h2>开测准备</h2><small>'+ (db.questionDetail?'详尽模式 · 全部 10 题':'简约模式 · 6 道关键题')+' · 已答 '+questionIds().filter(questionDone).length+' / '+questionIds().length+'</small></div><div class=seg>'+btn('简约模式','changeQuestionMode(false)',!db.questionDetail?'on':'')+btn('详尽模式','changeQuestionMode(true)',db.questionDetail?'on':'')+'</div></div><p class=question-note>'+(db.questionDetail?'包含准备流程、给声、熟悉、阈值、掩蔽与图例知识。':'保留四项开测准备、阈值判定与掩蔽判断。切换模式会保留已选答案。')+'</p><div class=question-pages>'+map(pages,(arr,i)=>btn(i===0?'开测准入':'题目 '+((i-1)*3+1)+'—'+Math.min(i*3,questionIds().length),'setQPage('+i+')',i===p?'on':''))+'</div><p class=question-note>选项随机排序，选中仅作记录，不即时显示对错。</p><div class="question-stack">'+map(ids,id=>'<section class=kp-card>'+singleQuestion(id)+'</section>')+'</div><div class=kp-nav>'+(p?btn('← 上一页','setQPage('+(p-1)+')'):'<span></span>')+'<small>第 '+(p+1)+' / '+pages.length+' 页</small>'+btn(last?(s.start&&s.backJ>0?'返回测试 →':'进入初步熟悉 →'):'下一页 →','qNext()','go')+'</div></div>'
+}
+
+function setQPage(i){s.qPage=Math.max(0,Math.min(qTotal()-1,i));draw();scrollTo(0,0)}
+function qNext(){if(s.qPage===qTotal()-1){if(s.start&&s.backJ>0)stage(s.backJ);else startBrief()}else setQPage(s.qPage+1)}
+
+function questionOptions(key,options,answer,action){
+ s.optionOrders??={};let order=s.optionOrders[key];
+ if(!order){order=options.map((_,i)=>i);for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}s.optionOrders[key]=order}
+ return map(order,i=>btn(options[i],action(i),answer===i?'on':''))
+}
+function singleQuestion(p){
+let body,fb='',cls='';
+if(p===0){
+ let critBad=s.prep.envNoise==='bad'||s.prep.calib==='bad',needAdj=s.prep.hp===1||s.prep.hp===2,adjOk=!!s.prep.hpAdjust===needAdj;
+ body='<h2>开测准入</h2><div class=kp-gate>'+
+  '<label>耳机'+select(['TDH 39 + MX41/AR','ER-3A（表 3）','HDA 200（表 3）','其他压耳式'],s.prep.hp,'setHp(+this.value)')+'</label>'+
+  '<label>环境噪声<div class=seg>'+segBtn(['达标','超标'],s.prep.envNoise==='ok'?0:1,'setEnvNoise',critBad&&s.prep.envNoise==='bad')+'</div></label>'+
+  '<label>校准<div class=seg>'+segBtn(['有效','过期'],s.prep.calib==='ok'?0:1,'setCalib',critBad&&s.prep.calib==='bad')+'</div></label>'+
+  '<label>Ls,max 修正<div class=seg>'+segBtn(['已修正','无需'],s.prep.hpAdjust?0:1,'setHpAdjust',false)+'</div></label></div>';
+ fb=critBad?'⛔ 不得开测':adjOk?'✓ 准入通过':'△ 须按表 3 修正';cls=critBad?'bad':adjOk?'good':'mid';
+
+}else if(p<=QUIZ.length){
+ let q=QUIZ[p-1],ans=s.prep.quiz[q.k];
+ body='<h2>'+q.title+'</h2><p class=kp-q>'+q.q+'</p><div class=kp-opts>'+questionOptions('prep-'+q.k,q.opts.map(o=>o[0]),ans,i=>"setQuiz('"+q.k+"',"+i+")")+'</div>';
+}else{
+ let i=p-1-QUIZ.length,x=RULEQUIZ[i],ans=s.prep.ruleQuiz[i];
+ body='<h2>'+x[1]+'</h2><div class=kp-opts>'+questionOptions('rule-'+i,x[2],ans,j=>'setRuleQuiz('+i+','+j+')')+'</div>';
+}
+return body+(p===0&&fb?'<div class="kp-fb '+cls+'">'+fb+'</div>':'')}
+
+function startBrief(){if(s.prep.envNoise==='bad'||s.prep.calib==='bad'){s.violations.push(s.prep.envNoise==='bad'?'环境噪声超标仍测试':'设备未在校准有效期内');return toast('关键违规：环境噪声超标或设备未在校准有效期内，不得开测')}
+if(s.m===0){let miss=QUIZ.filter(q=>s.prep.quiz[q.k]==null);if(miss.length)toast('教学模式提示：'+miss.map(x=>x.title).join('、')+' 尚未快判，可能影响评分')}
+s.start=Date.now();s.fam={step:0,l:null,pick:null,err:0,log:[],minResp:null,ok:false,fail:0};stage(1,10*s.firstEar+2)}
+
+/* ---------- 初步熟悉（6.2.2）：随病例 / 步骤 / 应答动态生成判断 ---------- */
+function famStart(){return clamp(Math.max(40,ref(s,10*s.firstEar+2)+30))}
+function famDecision(){let f=s.fam,l=f.anchor??f.l,base=ref(s,10*s.firstEar+2);
+ if(f.step===0){let ok=famStart();return {q:'按 6.2.2，给清晰可闻的 1000 Hz 起始信号应设多少？',opts:[[ok,1],[clamp(ok-20),0],[clamp(ok+30),0]],why:'足够清晰可闻又不过强：本例先测耳 1000 Hz 参考 '+base+' dB HL（听力正常者例如 40 dB）'}}
+ if(f.step===1)return {q:'当前 '+l+' dB HL，下一步如何调整？',opts:[[clamp(l-20),1],[clamp(l-10),0],[clamp(l+20),0]],why:'上一档 '+l+' dB HL，应再降 20 dB 至 '+clamp(l-20)+' dB HL'};
+ if(f.step===2)return {q:'当前 '+l+' dB HL，下一步如何调整？',opts:[[clamp(l+10),1],[clamp(l+20),0],[clamp(l-10),0]],why:'上一档 '+l+' dB HL，应升 10 dB 至 '+clamp(l+10)+' dB HL'};
+ return {q:'当前 '+l+' dB HL，如何复现确认？',opts:[[l,1],[clamp(l+10),0],[clamp(l-10),0]],why:'以相同声级 '+l+' dB HL 再发送一次，反应一致即熟悉完成'};
+}
+
+function movementLabel(value,current,step){
+ if(step===0)return value+' dB HL'
+ let delta=value-current;
+ return delta===0?'保持声级':(delta>0?'升 ':'降 ')+Math.abs(delta)+' dB'
+}
+function setFamLevel(i){let f=s.fam;if(busy||f.ok)return;let d=famDecision(),[v,ok]=d.opts[i];f.anchor??=f.l;f.l=clamp(v);f.pick=i;if(!ok)f.err=(f.err||0)+1;notice=ok?'已设定 '+f.l+' dB HL，可呈现刺激':'已按你的选择设定 '+f.l+' dB HL，请核对 6.2.2 步距';draw()}
+function famAdjust(d){if(busy||s.fam.ok||s.fam.l==null)return;s.fam.l=clamp(s.fam.l+d);s.fam.pick=null;draw()}
+function familiarize(){let f=s.fam,k=10*s.firstEar+2,d=f.ok?null:f.step===0?famDecision():null,last=f.log.at(-1);
+let steps=map(['发送清晰可闻信号','20 dB 递减至无反应','10 dB 递增至有反应','同级复现确认'],(x,i)=>'<span class="badge '+(i<f.step?'':i===f.step?'warn':'')+'">'+(i+1)+' '+x+'</span> ');
+let stepGoal=['目标：引起明确反应','目标：20 dB/档降至无反应','目标：10 dB/档升至有反应','目标：同级复现确认'][f.step];
+let lastLine=busy?'<span class="badge warn">正在呈现 '+f.l+' dB HL 刺激…</span> <small id=busyTip>约 1 s 内显示应答</small>':last?'上一呈现 <b>'+last.l+' dB HL</b> → '+(last.h?'<span class="badge">有应答</span>':'<span class="badge bad">无应答</span>'):'尚未呈现，先判定起始声级';
+let decision=d?'<div class=qz-item style="margin:12px 0"><div class=qz-head><b>初始声级</b><small>先选择一次</small></div><div class=qz-q>'+d.q+'</div><div class=qz-opts>'+map(d.opts,(o,i)=>'<button type=button class="'+(f.pick===i?'ok':'')+'" onclick="setFamLevel('+i+')">'+movementLabel(o[0],f.anchor??f.l,f.step)+'</button>')+'</div></div>':(f.ok?'<div class=tip>✓ 熟悉完成，最低反应级 '+f.minResp+' dB HL，可进入阈值搜寻</div>':'<div class=qz-item><div class=qz-head><b>根据应答调整声级</b><small>听见后降 20 dB，未听见后升 10 dB</small></div><div class=adjust>'+btn('降 20 dB','famAdjust(-20)')+btn('升 10 dB','famAdjust(10)')+'</div></div>');
+let log='<table><tr><th>#<th>耳别 / 频率<th>dB HL<th>应答<th>步骤</tr>'+map([...f.log].reverse(),t=>'<tr><td>'+t.id+'<td>'+label(t.k)+'<td>'+t.l+'<td>'+(t.h?'听见':'无')+'<td>'+t.step+'</td></tr>')+'</table>';
+return pair(card('<h2>初步熟悉　<small>条款 6.2.2</small></h2><div class=row style="margin:10px 0">'+steps+'</div>'+row('<b>先测耳</b> '+['右耳','左耳'][s.firstEar]+'　<b>待呈现级</b> <span class=big>'+(f.l==null?'—':f.l)+'</span> dB HL')+
+'<div class=rulebox>'+stepGoal+'<br>'+lastLine+'</div>'+decision+(f.fail?'<p class=R>反应与发送声音不一致，已重复发送；再次失败时宜重复指导语。</p>':'')+
+(busy?'<button class="go wide off" disabled>正在呈现刺激…</button>':btn('呈现刺激　Space','fireFam()','go wide'))+(f.ok?btn('进入阈值搜寻 →','beginThreshold()','hot wide'):'<button class="wide off" disabled>完成 4 步后进入测阈</button>'))+
+card('<div class=headline><b>应答指示灯</b><small>'+label(k)+'</small></div>'+lamp(last)+'<h3>熟悉记录</h3>'+(f.log.length?log:'<p>'+(busy?'正在呈现刺激，稍候显示应答':'尚未呈现刺激')+'</p>')+'<div class=check>'+(f.ok?'✓ 已熟悉，最低反应级 '+f.minResp+' dB HL；上升法起始级 '+(f.minResp-10)+' dB HL':'已呈现 '+f.log.length+' 次 · 声级判断偏差 '+(f.err||0)+' 次')+'</div>')+timeline(s))}
+
+function fireFam(){if(busy)return;let f=s.fam,k=10*s.firstEar+2,l=f.l;if(l==null)return toast('请先选择起始声级');let wait=busyMs();startBusy(wait);tone();draw();let active=s;
+setTimeout(()=>{if(active!==s)return;let [a,b,c,p,q]=CONFIG.reactionModel,d=l-ref(s,k),h=Math.random()<(d>=0?a:d===-5?b:c);if(Math.random()<(h?q:p))h=!h;
+f.log.push({k,l,h,id:f.log.length+1,step:f.step+1});f.pick=null;delete f.anchor;
+if(f.step===0){if(!h){notice='未引起明确反应，请判定提高后的声级'}else{f.step=1;notice='已引起明确反应，请判定 20 dB 递减档'}}
+else if(f.step===1){if(h){notice='继续 20 dB 递减，请判定下一档'}else{f.step=2;notice='已无反应，请判定 10 dB 递增档'}}
+else if(f.step===2){if(!h){notice='继续 10 dB 递增，请判定下一档'}else{f.step=3;notice='出现反应，请判定同级复现档'}}
+else{if(h&&f.log.at(-2)?.h&&f.log.some(t=>t.step===2&&!t.h)){f.ok=true;f.minResp=l;notice='✓ 熟悉完成'}else{f.fail++;f.step=2;f.l=clamp(l-10);notice='反应不一致，已回退 10 dB，请重新判定并必要时重述指导语'}}
+busy=false;draw()},wait)}
+function beginThreshold(){if(!s.fam.ok)return toast('请先按 6.2.2 完成初步熟悉');s.startLvl=40;s.lastTh=null;s.lastThEar=null;stage(2,10*s.firstEar+2);notice='熟悉阶段最低反应级 '+s.fam.minResp+' dB HL；本模拟初始声级固定为 40 dB HL（教学示例起始级），按国标步距搜寻阈值';draw()}
+
+/* ---------- 国标上升法 / 升降法判定（6.2.3.2、6.2.4.3） ---------- */
+function analyzeRun(){let method=db.method,simple=db.rule,run=s.run,mode='asc',asc=[],desc=[],lastAscResp=null,lastTrial=null,restartDone=false;
+for(const t of run){if(t.phase==='restart'){restartDone=true;mode=t.h?'desc':'asc';lastTrial=t;continue}
+ if(mode==='asc'){if(t.h){asc.push(t.l);lastAscResp=t.l;mode=method?'post':'desc'}}
+ else if(mode==='desc'){if(!t.h){desc.push(t.l);mode='asc'}}
+ else if(mode==='post'){mode='desc5'}
+ else if(mode==='desc5'){if(!t.h){desc.push(t.l);mode='preAsc'}}
+ else if(mode==='preAsc'){mode='asc5'}
+ else if(mode==='asc5'){if(t.h){asc.push(t.l);lastAscResp=t.l;mode='post'}}
+ lastTrial=t}
+let want=s.startLvl;
+if(lastTrial){let l=lastTrial.l,h=lastTrial.h;
+ if(mode==='asc')want=l+5;else if(mode==='desc')want=h?l-10:l+5;else if(mode==='post')want=l+5;else if(mode==='desc5')want=l-5;else if(mode==='preAsc')want=l;else if(mode==='asc5')want=h?l+5:l+5}
+want=clamp(want);
+const hit=(list,need)=>{let c={};list.forEach(l=>c[l]=(c[l]||0)+1),best=null;for(let k in c)if(c[k]>=need&&(best==null||c[k]>c[best]||c[k]===c[best]&&+k<best))best=+k;return best};
+let threshold=null,ok=false,restartNeeded=false,msg='';
+if(method===0){
+ threshold=simple?hit(asc,2):hit(asc.slice(-5),3);ok=threshold!=null;
+ if(!ok&&!simple&&asc.length>=5&&!restartDone&&lastAscResp!=null){restartNeeded=true;want=clamp(lastAscResp+10);msg='5 次上升未达判定规则，按 6.2.3.2 在最后反应级 +10 dB 重发后重复常规步骤'}
+}else{
+ const need=simple?2:3;
+ if(asc.length>=need&&desc.length>=need){
+  const win=asc.slice(-(need+2)),spread=Math.max(...win)-Math.min(...win);
+  if(simple&&spread<=5){threshold=Math.min(...win);ok=true}
+  else if(asc.length>=3&&desc.length>=3){threshold=hit(asc.slice(-3),2);ok=threshold!=null}
+ }
+ if(!ok&&run.length>50)msg='已达呈现次数上限，请按 6.2.4.2 判断可靠性并复测';
+}
+let nr=false;if(run.some(t=>t.l===120&&!t.h)){nr=true;ok=true;threshold=120;msg='听力计最大输出 120 dB HL 仍无反应，记 NR 并画箭头'}
+const ruleText=method?(simple?'简化升降法（2 升 2 降，最小反应级差 ≤5 dB）':'升降法（3 次上升 + 3 次下降）'):(simple?'简化上升法（3 次上升中 2 次同一声级）':'上升法（最多 5 次上升中 3 次同一声级）');
+return {asc,desc,want,ok,nr,threshold,msg,restartNeeded,ruleText}}
+
+const signals=[['gray','就绪','可以呈现刺激'],['amber','呈现中 · 等待应答','刺激发送后 1 s 内显示应答'],['green','有应答','受试者表示听见了'],['red','无应答','本次呈现结束，受试者未回应']]
+function lampGuide(){return '<div class="guide"><h3>如何看应答灯</h3>'+map(signals,([c,x,y],i)=>'<div><i class="lamp '+c+'"></i><b>'+['灰','黄','绿','红'][i]+'灯</b>'+y+'</div>')+'</div>'}
+function lamp(t){let [c,x]=signals[busy?1:!t||t.l!==(s.j===1?s.fam.l:s.l)?0:t.h?2:3];return '<div class="signal" role="status"><i class="lamp '+c+'" aria-hidden="true"></i><span>'+x+'</span></div>'}
+function busyMs(){return 350+Math.round(Math.random()*400)} // 0.35—0.75 s 内给出应答，倒计时与实际回调共用同一时长
+function startBusy(ms){busy=true;busyUntil=Date.now()+ms}
+function tone(){if(!db.sound)return;try{audio??=new AudioContext();let o=audio.createOscillator(),g=audio.createGain(),d=.35+Math.random()*.15;g.gain.value=.025;o.connect(g).connect(audio.destination);if(s?.prep?.pulse){for(let t=0;t<d;t+=.22){o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.12)}}else{o.start();o.stop(audio.currentTime+d)}}catch{}}
+function noise(dur,level){if(!db.sound)return;try{audio??=new AudioContext();let n=Math.floor(audio.sampleRate*dur),b=audio.createBuffer(1,n,audio.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*.6;let src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=1000;f.Q.value=.7;g.gain.value=Math.min(.04,.006+level/120*.03);src.connect(f).connect(g).connect(audio.destination);src.start();src.stop(audio.currentTime+dur)}catch{}}
+
+function stepAdvice(st,l){if(s.m===2)return '';const want=st.want,d=want-l;
+if(st.ok)return '<b>可记录听阈</b>：已达到 '+st.ruleText+'，点击「记录听阈 R」即可；声级仍由你自行控制。';
+if(d!==0)return '<b>步距建议（不自动调整）</b>：按当前应答轨迹，下一步应设为 <b>'+want+' dB HL</b>（'+(d>0?'升 '+d:'降 '+(-d))+' dB）；当前 '+l+' dB HL 不符，请用键盘 ↑↓ 或面板按钮自行调整后呈现。';
+return '<b>步距建议</b>：当前声级 '+l+' dB HL 符合上升法建议，步距 '+s.d+' dB 与设置一致，可直接呈现刺激。'}
+function desk(){let st=analyzeRun(),k=key(),t=s.run.at(-1),list=missing(s,s.j),next=s.j===2?3:4,hint=s.run.length?'未反应 +5 dB；有反应后 −10 dB':'首呈现前可自由设置起始级，开始后按国标步距';
+let machine='<section class=machine><b>测听设置</b>'+row(map(['右耳','左耳'],(x,i)=>btn(x,'change('+i+',s.f)',(i?'L':'R')+(s.e===i?' tag':''))))+'<div class=lcd><div>'+F[s.f]+' <small>Hz</small></div><div>'+s.l+' <small>dB HL</small></div></div><small>测试频率（Hz）· 国标顺序</small><div class=freqs>'+map(F,(x,i)=>i===5&&s.j===3?'<button disabled title="骨导常规测试上限为 4000 Hz，8000 Hz 不适用">8000<small>骨导不支持</small></button>':btn(x,'change(s.e,'+i+')',s.f===i?'on':''))+'</div><hr><div class=machine-actions><span class=control-label>步进大小</span>'+map([5,10],n=>btn(n+' dB','s.d='+n+';draw()',s.d===n?'on':''))+'<span class=control-label>声级调节</span>'+btn('↓ 降','inc(-s.d)')+btn('↑ 升','inc(s.d)')+'<span class=shortcut-hint>快捷键：↑ ↓ 调整声级，步进大小由左侧设置</span>'+(busy?'<button id="fire" class="go wide off" disabled>正在呈现刺激…</button>':'<button id="fire" class="go wide" onclick="fire()">呈现刺激　<span class=kbd>Space</span></button>')+btn('记录听阈　<span class=kbd>R</span>','record()',st.ok?'hot wide':'wide off')+'</div></section>';
+let right=card('<div class="headline chart-head"><span class=chart-signal>'+lamp(t)+'</span><span class=live-db>当前声音：<strong>'+(s.j===1?s.fam.l:s.l)+' dB HL</strong></span></div>'+chart(s,0,false)+'<div class=legend><span class=R>○ 右气　△ 右气掩蔽　&lt; 右骨</span><span class=L>× 左气　□ 左气掩蔽　&gt; 左骨</span></div>'+ 
+(list.length?(s.recheck&&list[0]===10*s.firstEar+2?'<div class=check>当前测点：先测耳 1000 Hz 复测</div>':btn('下一未测项 · '+label(list[0]),'stage(s.j,'+list[0]+')','wide')):'')+
+(!s.recheck&&list.length===0?btn('进入'+S[next],'stage('+next+')','hot wide'):'')+(s.edit?btn('返回核对','stage(6)'):''))
+return '<div class="desk chart-first"><div class=chart-main>'+right+'</div><div class=controls>'+machine+'</div></div>'}
+function fire(){if(busy)return;if(![2,3].includes(s.j))return;let st=analyzeRun(),want=st.want,k=key(),l=s.l,wrong=l!==want;
+if(wrong){s.wrong++;s.combo=0;if(s.m<2)toast('步距建议 '+want+' dB HL')}
+let wait=busyMs();startBusy(wait);tone();draw();let active=s;
+setTimeout(()=>{if(active!==s)return;busy=false;let [a,b,c,p,q]=CONFIG.reactionModel,d=l-ref(s,k),h=Math.random()<(d>=0?a:d===-5?b:c);if(Math.random()<(h?q:p))h=!h;
+let v={k,l,h,id:s.log.length+1,phase:st.restartNeeded?'restart':'run',err:wrong,step:st.ruleText};s.log.push(v);s.run.push(v);
+let next=analyzeRun();
+notice=s.m===2?'':(wrong?'步距偏差：本次应设 '+want+' dB HL，已按你的 '+l+' dB HL 呈现。':'')+(next.ok?'已达到判定规则，可记录听阈。':'下一步建议 '+next.want+' dB HL（请自行调整声级）。')+(s.run.length>=3&&s.run.some(z=>z.l===l&&z.h!==h)?' 反应不一致，建议重复确认':'');draw()},wait)}
+function record(){if(busy)return;let st=analyzeRun();if(!st.ok){s.fail++;s.combo=0;return toast((st.msg||'尚未达到判定规则')+'：'+st.ruleText)}
+let k=key(),t={k,l:st.nr?120:st.threshold,nr:st.nr,asc:st.asc,desc:st.desc,rule:st.ruleText,saved:true,id:s.log.length+1};
+s.pts[k]=t;s.lastTh=t.l;s.lastThEar=s.e;s.max=Math.max(s.max,++s.combo);notice='✓ 已记录 '+label(k)+' '+(t.nr?'NR（120 dB HL）':t.l+' dB HL');
+if(k===10*s.firstEar+2){if(s.recheck){s.repeat1k.retest=t.l;let diff=Math.abs(t.l-(s.repeat1k.start??t.l));s.recheck=false;notice='✓ 1000 Hz 复测 '+(diff<=5?'与起始相差 '+diff+' dB（≤5 dB，可测另一耳）':'相差 '+diff+' dB（>5 dB，须按 6.2.4.2 复测并注明）')}else if(s.repeat1k.start==null)s.repeat1k.start=t.l}
+if(s.m!==2)toast('练习积分 +8 · 连续 '+s.combo+' 次');draw()}
+function timeline(r){return '<details><summary>操作时间轴 · '+r.log.length+' 次呈现</summary><div class=scroll><table><tr><th>#<th>耳别 / 传导 / Hz<th>dB HL<th>应答<th>建议步距<th>记录</tr>'+map([...r.log].reverse(),t=>'<tr><td>'+t.id+'<td>'+label(t.k)+'<td>'+t.l+'<td>'+(t.h?'听见':'无')+'<td>'+(t.phase==='restart'?'重发 +10 dB':t.h?(db.method?'+5 dB 转下降':'−10 dB'):'+5 dB')+'<td>'+(t.nr?'NR':t.saved?'✓':'')+(t.err?' <span class=R>步距误</span>':'')+'</tr>')+'</table></div></details>'}
+
+/* ---------- 对侧掩蔽决策（5.1、5.2） ---------- */
+function mask(){let trig=triggerKeys(s).sort((a,b)=>(s.pts[b].l-s.pts[a].l)||(a%10===2?-1:1));
+let a=s.pts[2]?.l,b=s.pts[12]?.l,j=s.step;
+let table='<table><tr><th>耳别 / 频率<th>未掩蔽气导<th>是否触发 ≥40 dB HL<th>对侧掩蔽</tr>'+map(keys.filter(k=>k<20),k=>{let p=s.pts[k];if(!p)return '';let hit=p.l>=CONFIG.masking.acCriterion;return '<tr><td>'+label(k)+'<td>'+p.l+' dB HL'+(p.nr?' NR':'')+'<td>'+(hit?'<b class=R>是</b>':'否')+'<td>'+(hit?['右耳','左耳'][1-Math.floor(k/10)]+'（非测试耳）':'—')+'</td></tr>'})+'</table>';
+let steps=['结论与国标依据','确认施加掩蔽侧','选择掩蔽噪声与初始级'];
+return pair(card('<h3>对侧掩蔽判定 · 1000 Hz 与全频核查</h3>'+chart(s,0,false)+line('右耳 1000 Hz 气导',a==null?'未测':a+' dB HL')+line('左耳 1000 Hz 气导',b==null?'未测':b+' dB HL')+line('触发掩蔽的测点',trig.length+' 项')+'<div class=rulebox style="margin-top:12px"><b>国标 6.2.3.2</b>：若任一测试耳在任一频率的听阈级结果等于或高于 40 dB HL，因存在交叉听力现象，对此结果宜慎重解释，此时对侧耳须加掩蔽。</div>'+(trig.length?'<p class=R>触发点：'+map(trig,k=>label(k)+'('+s.pts[k].l+' dB) ')+'</p>':''))+
+card('<small>掩蔽向导　'+(j+1)+' / 3　　'+['● ○ ○','● ● ○','● ● ●'][j]+'</small><h2>'+steps[j]+'</h2>'+
+[row(map(A,(x,i)=>btn(x,'s.a='+i+';draw()',s.a===i?'on':'')))+'<p>判断依据 · 国标条款优先</p>'+row(map(B,(x,i)=>btn(x,'basis('+i+')',s.b.includes(i)?'on':'')))+'<div class=scroll style="margin-top:10px">'+table+'</div>',
+'<p>测试耳：'+label(s.maskPlan.key??trig[0]??0)+'</p><p>掩蔽声应给<b>非测试耳</b>，以减少交叉听觉影响。</p>'+row(map(['右耳','左耳'],(x,i)=>btn(x,'s.side='+i+';draw()',s.side===i?'on':'')))+'<p><small>对侧耳：'+['右耳','左耳'][1-(s.maskPlan.e??0)]+'</small></p>',
+'<p>掩蔽噪声类型</p>'+select(T,s.noise,'s.noise=+this.value')+'<div class=rulebox style="margin:10px 0"><b>平台搜索法起始（6.2.3.3 第 1 步）</b><br>在测试耳未掩蔽听阈级给测试音，同时对非测试耳发送<b>有效掩蔽级等于该耳听阈级</b>的掩蔽噪声；随后加大噪声级，直至听不到测试音或噪声级超过测试音级。初始有效掩蔽级 = '+ref(s,10*(1-(s.maskPlan.e??0))+(s.maskPlan.f??2))+' dB HL（对侧同频气导示例，'+F[s.maskPlan.f??2]+' Hz）。</div>'+dial()+'<small>噪声级在下一阶段按 5 dB 一档逐步搜索平台，不采用经验公式。</small>'][j]+
+(!s.m?'<div class=tip>'+[s.a<0?'结合 40 dB HL 判据与已测数据判断。':(s.a===+!trig.length?'符合国标参考。':'不符合国标 40 dB HL 判据，请复核触发点。'),'掩蔽声给非测试耳，以减少交叉听觉影响。','国标要求以平台搜索法确定正确掩蔽级，并记录该掩蔽级。'][j]+'</div>':'')+'<p></p>'+row(btn('上一步','if(s.step){s.step--;draw()}else stage(3)')+btn('确认并继续','forward()','hot'))))}
+function basis(i){s.b=s.b.includes(i)?s.b.filter(v=>v!==i):s.b.concat(i);draw()}
+function forward(){let trig=triggerKeys(s).sort((a,b)=>(s.pts[b].l-s.pts[a].l)||(a%10===2?-1:1));
+ if(!s.step){if(s.a<0||!s.b.length)return toast('请选择结论和依据');
+  if(trig.length){s.maskPlan.key=trig[0];s.maskPlan.e=Math.floor(trig[0]/10);s.maskPlan.f=trig[0]%10;s.maskPlan.trig=trig;s.maskPlan.trigCorrect=s.a===0&&s.b.includes(0);s.maskPlan.expectedMask=ref(s,10*(1-s.maskPlan.e)+s.maskPlan.f);
+   if(s.a===2)return stage(3);
+   if(s.a===1){if(!s.violations.includes('应掩蔽未掩蔽'))s.violations.push('应掩蔽未掩蔽');return stage(6)}
+   s.step++;draw();return}
+  s.maskPlan.trigCorrect=s.a===1;return s.a===0?stage(5):stage(6)}
+ if(s.step===1&&s.side<0)return toast('请选择掩蔽侧');
+ if(s.step===2){s.initial=s.v;s.enabled=true;initPlatform();return stage(5)}
+ s.step++;draw()}
+
+/* ---------- 平台搜索法（6.2.3.3） ---------- */
+function initPlatform(){let trig=triggerKeys(s).sort((a,b)=>(s.pts[b].l-s.pts[a].l)||(a%10===2?-1:1));if(!s.maskPlan.key&&trig.length){s.maskPlan.key=trig[0];s.maskPlan.e=Math.floor(trig[0]/10);s.maskPlan.f=trig[0]%10;s.maskPlan.expectedMask=ref(s,10*(1-s.maskPlan.e)+s.maskPlan.f)}
+ s.plat={m:s.maskPlan.expectedMask??s.v,tone:s.pts[s.maskPlan.key]?.l??40,log:[],plateau:false,maskLvl:null,threshold:null};s.v=s.plat.m}
+function platStepText(){let l=s.plat.log,n=l.at(-1);
+ if(!n)return '第 1 步：测试耳以未掩蔽听阈级给测试音，非测试耳掩蔽噪声设为该耳听阈级（有效掩蔽级），随后加大噪声直至听不到测试音或噪声级超过测试音级。';
+ if(!l.some(t=>!t.h)&&s.plat.m<=s.plat.tone)return '第 1 步继续：加大掩蔽噪声（+5 dB），直至受试者听不到测试音，或噪声级超过测试音级。';
+ if(n.h&&s.plat.m>=s.plat.tone)return '第 2 步：当噪声级等于测试音级时受试者仍能听到测试音，则该音级即听阈级；若被掩蔽，则加大测试音级直至再听到。';
+ if(!n.h)return '第 3 步：受试者听不到纯音，按常规步骤加大测试音级 5 dB 直至再次听到；或按提示继续调整掩蔽噪声。';
+ return '第 3 步：将掩蔽噪声级 +5 dB；若听不到纯音，加大纯音级直至再次听到。重复至噪声增加 10 dB 以上仍能听到纯音且无需加大纯音级——平台确立，记下正确掩蔽级与听阈。'}
+function detectPlateau(log){for(let i=log.length-1;i>=2;i--){let run=[];for(let j=i;j>=0;j--){if(!log[j].h||log[j].tone!==log[i].tone)break;if(run.length&&log[j].m>=run.at(-1).m)break;run.unshift(log[j])}
+ if(run.length>=3&&run.at(-1).m-run[0].m>=10)return {maskLvl:run.at(-1).m,threshold:run[0].tone,span:run.at(-1).m-run[0].m}}return null}
+function platform(){let p=s.plat,k=s.maskPlan.key,e=s.maskPlan.e,f=s.maskPlan.f;
+if(k==null)return card('<h2>掩蔽复测</h2><p>本例未触发对侧掩蔽条件（所有未掩蔽气导听阈均 &lt;40 dB HL），无需平台搜索。</p>'+btn('返回听力图核对','stage(6)','go wide'));
+let trig=triggerKeys(s).sort((a,b)=>(s.pts[b].l-s.pts[a].l)||(a%10===2?-1:1));
+let plot=svg('<g font-size="11" fill="#64748b">'+(p.log.length?'': '<text x="160" y="90">尚未开始平台搜索</text>')+'</g>'+map(p.log,t=>'<circle cx="'+(30+t.m*3)+'" cy="'+(120-(t.tone+10)*1.1)+'" r="5" fill="'+(t.h?'#12b77a':'#eb5252')+'"/>')+'<text x="20" y="140" font-size="11">横轴：掩蔽噪声 dB HL　纵轴：测试音 dB HL</text>',440,150);
+let steps='<div class=rulebox>'+platStepText()+'</div>';
+return pair(card('<div class=headline><h2>平台搜索法　<small>条款 6.2.3.3</small></h2>'+
+(trig.length>1?select(trig.map(x=>label(x)+'（'+s.pts[x].l+' dB HL）'),Math.max(0,trig.indexOf(k)),'pickMaskPoint('+trig.join(',')+',+this.value)'):''))+
+line('测试耳 / 频率',label(k))+line('未掩蔽气导听阈',(s.pts[k]?.l??'—')+' dB HL')+line('非测试耳',['右耳','左耳'][1-e])+line('非测试耳气导听阈（初始有效掩蔽级）',ref(s,10*(1-e)+f)+' dB HL')+
+'<div class=plat style="margin-top:12px"><div>'+steps+'<div class=row style="margin:12px 0"><b>掩蔽噪声级</b><span class=big>'+p.m+' dB HL</span></div>'+dial()+
+'<div class=row style="margin:10px 0"><b>测试音级</b><span class=big>'+p.tone+' dB HL</span>'+btn('−5 dB','platTone(-5)')+btn('+5 dB','platTone(5)')+'</div>'+
+(busy?'<button class="go wide off" disabled>正在呈现刺激… <small id=busyTip>约 1 s 内显示应答</small></button>':btn('呈现刺激（测试音 + 对侧噪声）','firePlatform()','go wide'))+(s.m===0?btn('按国标提示步进','platAuto()','wide'):'')+
+(p.plateau?'<div class=tip>✓ 平台已确立：噪声增加 '+p.span+' dB 而测试音级 '+(p.threshold??'')+' dB HL 不变仍可听见。正确掩蔽级 '+p.maskLvl+' dB HL。</div>':'')+
+btn('记录正确掩蔽级与听阈','savePlatform()',p.plateau?'hot wide':'wide off')+'</div><div>'+plot+'<div class=scroll><table><tr><th>#<th>掩蔽级<th>测试音<th>应答</tr>'+map([...p.log].reverse(),t=>'<tr><td>'+t.id+'<td>'+t.m+' dB<td>'+t.tone+' dB<td>'+(t.h?'听见':'无')+'</tr>')+'</table></div></div></div>')+
+card('<h3>过掩蔽与记录要点</h3><p>掩蔽噪声也可能掩蔽测试耳的测试音，这一现象称为<b>过掩蔽</b>；可采用适当的插入式耳机发送掩蔽噪声予以降低（6.2.3.3 注 3）。</p>'+lampGuide()+'<div class=check>本阶段目标：确定正确掩蔽级与掩蔽后气导听阈，并记录掩蔽级。</div>'+(notice?'<small>'+notice+'</small>':''))}
+function pickMaskPoint(...all){if(busy)return;let idx=+all.pop(),list=all;s.maskPlan.key=list[idx];s.maskPlan.e=Math.floor(list[idx]/10);s.maskPlan.f=list[idx]%10;s.maskPlan.expectedMask=ref(s,10*(1-s.maskPlan.e)+s.maskPlan.f);initPlatform();draw()}
+function platTone(d){if(busy)return;s.plat.tone=clamp(s.plat.tone+d);draw()}
+function platEffRef(k,m,tone){let e=Math.floor(k/10),f=k%10,contra=10*(1-e)+f,trueRef=ref(s,k),contraRef=ref(s,contra);
+ let crossHeard=(tone-CONFIG.masking.iaSim>=contraRef)&&(m<(tone-CONFIG.masking.iaSim-contraRef+10));
+ let over=m>tone+CONFIG.masking.overMask?Math.min(30,m-tone-CONFIG.masking.overMask):0;
+ return crossHeard?Math.min(trueRef,contraRef+CONFIG.masking.iaSim)+over:trueRef+over}
+function firePlatform(){if(busy)return;let p=s.plat,k=s.maskPlan.key,m=p.m,tone=p.tone;let wait=busyMs();startBusy(wait);toneAudio();noise(.45,m);draw();let active=s;
+setTimeout(()=>{if(active!==s)return;busy=false;let [a,b,c,pr,q]=CONFIG.reactionModel,d=tone-platEffRef(k,m,tone),h=Math.random()<(d>=0?a:d===-5?b:c);if(Math.random()<(h?q:pr))h=!h;
+p.log.push({id:p.log.length+1,m,tone,h});let win=detectPlateau(p.log);p.plateau=!!win;if(win){p.maskLvl=win.maskLvl;p.threshold=win.threshold}
+notice='掩蔽 '+m+' dB / 测试音 '+tone+' dB → '+(h?'听见':'无');draw()},wait)}
+function toneAudio(){if(!db.sound)return;try{audio??=new AudioContext();let o=audio.createOscillator(),g=audio.createGain(),d=.35+Math.random()*.15;g.gain.value=.025;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch{}}
+function platAuto(){if(busy)return;let p=s.plat,n=p.log.at(-1);if(!n)return toast('请先呈现一次刺激');
+ if(!n.h&&p.m<=p.tone+10)p.tone=clamp(p.tone+5);else p.m=clamp(p.m+CONFIG.masking.step);notice='已按国标提示步进';draw()}
+function savePlatform(){if(!s.plat.plateau)return toast('尚未确立掩蔽平台（噪声增加 10 dB 以上而测试音级不变仍听见）');let k=s.maskPlan.key,p=s.plat;
+s.pts[k]={k,l:p.threshold,nr:false,maskLvl:p.maskLvl,platform:true,saved:true,id:s.log.length+1,rule:'平台搜索法（6.2.3.3）'};s.maskPlan.done=true;notice='✓ 已记录 '+label(k)+' 掩蔽后阈 '+p.threshold+' dB HL，正确掩蔽级 '+p.maskLvl+' dB HL';toast(notice);draw()}
+
+/* ---------- 国标听力图与记录单（第 10 章、表 1） ---------- */
+const TYPES=[{c:'#d8453c',s:'○',d:''},{c:'#2c63d4',s:'×',d:''},{c:'#d8453c',s:'<',d:'4 3'},{c:'#2c63d4',s:'>',d:'4 3'},{c:'#d8453c',s:'△',d:''},{c:'#2c63d4',s:'□',d:''}];
+function chart(r,v,interactive){let x=i=>64+(i+1)*52,y=l=>42+(l+10)*2.6; // 1 倍频程 = 20 dB（52 px）
+let grid='<g font-size="11" fill="#64748b" text-anchor="middle">'+map(['125','250','500','1k','2k','4k','8k'],(f,i)=>'<text x="'+x(i-1)+'" y="18">'+f+'</text><path stroke="#d7e0e8" d="M'+x(i-1)+' 26V382"/>')+'</g><g font-size="11" fill="#64748b">'+
+map(Array.from({length:14},(_,i)=>i*10-10),l=>'<text x="50" y="'+(y(l)+4)+'" text-anchor="end">'+l+'</text><path stroke="'+(l%20?'#eef2f6':'#c8d4df')+'" d="M56 '+y(l)+'H432"/>')+'</g><text x="56" y="410" font-size="12">dB HL</text><text x="432" y="410" font-size="12" text-anchor="end">Hz</text>'+
+'';
+let h=grid;
+for(let t=0;t<6;t++){let ty=TYPES[t],prev='',col=ty.c;
+ for(let i of [6,0,1,2,3,4,5]){let k=t*10+i;if(t>=2&&t<4&&i>4)continue;let p=r.pts[k],l=v?ref(r,k):p?.l;if(l==null){prev='';continue}
+  let X=x(i===6?-1:i)+(t===2?-9:t===3?9:0),Y=y(l),pos=X+' '+Y;
+  if(prev&&(t<2||t>=4))h+='<path fill="none" stroke="'+col+'" '+(v?'stroke-dasharray="4 3"':'')+' d="M'+prev+'L'+pos+'"/>';
+  if(t>=2&&t<4&&prev)h+='<path fill="none" stroke="'+col+'" stroke-dasharray="'+ty.d+'" d="M'+prev+'L'+pos+'"/>';
+  prev=pos;
+  h+='<g transform="translate('+pos+')" opacity="'+(v===2?.42:1)+'" '+(!v&&interactive?'style="cursor:pointer" onclick="point('+k+')"':'')+'>'+
+   '<text text-anchor="middle" y="6" font-size="17" font-weight="bold" fill="'+col+'">'+ty.s+'</text>'+
+   (p?.nr?(function(){let sx=t%2?8:-8,dx=t%2?10:-10,ex=sx+dx;return '<path stroke="'+col+'" stroke-width="2" fill="none" d="M'+sx+' 10l'+dx+' 14M'+ex+' 24l'+(dx>0?-4:4)+' -6M'+ex+' 24l'+(dx>0?2:-2)+' -7"/>'})():'')+
+   (!v&&r.unreliable?.includes(k)?'<circle r="12" fill="none" stroke="#e9a23b" stroke-dasharray="3 2"/>':'')+'</g>'}}
+return svg(h,470,425)}
+function point(k){let p=s.pts[k];modal('<h3>'+label(k)+'</h3>阈值 '+(p.nr?'NR（120 dB HL）':p.l+' dB HL')+(p.maskLvl?'　正确掩蔽级 '+p.maskLvl+' dB HL':'')+(p.rule?'<p><small>'+p.rule+'</small></p>':'')+'<p>'+btn('修改 · 重测','redo('+k+')')+btn('删除','if(confirm("删除该点？")){delete s.pts['+k+'];$("pop").close();draw()}')+'</p>')}
+function redo(k){$('pop').close();if(k>=40){s.maskPlan.key=k;s.maskPlan.e=Math.floor(k/10)-4;s.maskPlan.f=k%10;s.maskPlan.expectedMask=ref(s,10*(1-s.maskPlan.e)+s.maskPlan.f);initPlatform();stage(5)}else{s.edit=true;stage(k>=20?3:2,k)}}
+function sheetTable(r){let list=keys.concat([40,50].flatMap(t=>ACSEQ.map(f=>10*t+f))).map(k=>r.pts[k]).filter(Boolean);
+return list.length?'<div class=scroll><table><tr><th>耳别<th>频率<th>传导<th>掩蔽<th>阈值 (dB HL)<th>掩蔽级 (dB HL)<th>备注</tr>'+map(list,p=>'<tr><td>'+['右','左'][Math.floor(p.k/10)%2]+'耳<td>'+F[p.k%10]+' Hz<td>'+(p.k>=20&&p.k<40?'骨导（乳突）':'气导')+'<td>'+(p.k>=40||p.maskLvl?'加掩蔽':'无掩蔽')+'<td>'+(p.nr?'NR / 120':p.l)+'<td>'+(p.maskLvl??'—')+'<td>'+(r.unreliable?.includes(p.k)?'不可靠·已注明':p.rule?'按 '+p.rule:'')+'</td></tr>')+'</table></div>':'<p>暂无记录</p>'}
+function review(){let miss=missing(s);if(s.maskPlan.trig?.length&&!s.pts[s.maskPlan.key])miss.push(s.maskPlan.key);
+let rep=s.repeat1k,diff=rep.start!=null&&rep.retest!=null?Math.abs(rep.retest-rep.start):null;
+let norms=[['ac','气导相邻点用直线连接'],['bc','骨导相邻点用虚线连接'],['nr','听力计最大输出仍无反应时按规定画箭头（右耳向左下、左耳向右下）'],['color','右耳红色、左耳蓝色'],['full','已记录测试耳、频率、阈值及掩蔽级等要素'],['pulse',s.prep.pulse?'已注明使用脉冲式替代刺激':'未使用脉冲式替代刺激（无需注明）']];
+return pair(card(row(select(['双耳','仅右耳','仅左耳'],ear+1,'ear=+this.value-1;draw()'))+chart(s,0,true)+
+'<small>○ 右气导（无掩蔽）　△ 右气导（加掩蔽）　&lt; 右骨导（乳突）　[ 右骨导（加掩蔽）<br>× 左气导（无掩蔽）　□ 左气导（加掩蔽）　&gt; 左骨导（乳突）　] 左骨导（加掩蔽）　NR 向下箭头。点击测点可重测或删除。</small>'+
+'<h3 style="margin-top:18px">听力图记录单</h3>'+sheetTable(s))+
+card('<h2>复测与可靠性判断　<small>6.2.3.2、6.2.4.2</small></h2>'+
+line('先测耳（'+['右耳','左耳'][s.firstEar]+'）1000 Hz 起始',rep.start==null?'未测':rep.start+' dB HL')+
+line('1000 Hz 复测',rep.retest==null?'未复测':rep.retest+' dB HL')+
+line('两次差值',diff==null?'—':diff+' dB '+(diff<=5?'（≤5 dB，可测另一耳）':'（>5 dB，须复测并注明）'))+
+row(btn('进行 1000 Hz 复测','s.recheck=true;stage(2,'+(10*s.firstEar+2)+')','wide')+btn('标注不可靠','flagUnreliable()'))+
+'<p><small>若听阈级有 10 dB 或更大改善/变差，应按相同频率次序重复测试直至两次相差不超过 5 dB；同一频率多个最低反应级相差估计超过 10 dB 时结果不可靠，宜复测并在听力图注明。</small></p>'+
+'<label class=line><input type=checkbox '+(s.relChecked?'checked':'')+' onchange="s.relChecked=this.checked;draw()">已完成复测与可靠性判断</label>'+
+'<h3>记录规范核对（评分表第 9 项）</h3>'+map(norms,([id,x])=>'<label class=line style="font-size:13px"><input type=checkbox '+(s.chartChecks[id]?'checked':'')+' onchange="s.chartChecks[\''+id+'\']=this.checked;chartCheck();draw()"><span>'+x+'</span></label>')+
+'<h3 style="margin-top:18px">遗漏检查</h3>'+(miss.length?map(miss,k=>btn(label(k),'redo('+k+')')):'✓ 已完成所选流程')+
+line('掩蔽判断',A[s.a]||'未作答')+btn('复核掩蔽','s.step=0;stage(4)')+
+'<p>提交后可查看参考图、10 项评分与差异。</p>'+btn('提交评分 →','finish()','go wide')))}
+function chartCheck(){s.chartChecked=Object.keys(s.chartChecks).length>=5}
+function flagUnreliable(){let k=10*s.firstEar+2;if(!s.unreliable.includes(k))s.unreliable.push(k);notice='已在听力图标注 '+label(k)+' 结果不可靠';draw()}
+
+/* ---------- 10 项 100 分评分与等级判定 ---------- */
+function finish(){if($('pop').open)$('pop').close();busy=false;let r=s;s=null;r.date=new Date().toLocaleString();r.sec=elapsedFor(r);
+let p=r.pts,base=keys.filter(k=>p[k]),cov=base.length/22,hit=base.reduce((sum,k)=>sum+(p[k].nr?0:Math.abs(p[k].l-ref(r,k))<=5?1:Math.abs(p[k].l-ref(r,k))===10?.5:0),0);
+let trig=triggerKeys(r),hasTrig=trig.length>0,maskOk=!hasTrig?r.a===1:(r.a===0&&r.b.includes(0)&&r.maskPlan.trigCorrect);
+let opDone=!hasTrig||(r.maskPlan.done&&Math.abs(p[r.maskPlan.key]?.l-ref(r,r.maskPlan.key))<=5&&Math.abs(p[r.maskPlan.key]?.maskLvl-r.maskPlan.expectedMask)<=10);
+if(hasTrig&&r.a!==0&&!r.violations.includes('应掩蔽未掩蔽'))r.violations.push('应掩蔽未掩蔽');
+let prepScore=g=>prepScoreOf(r,g);
+let rep=r.repeat1k,repOk=rep.start!=null&&rep.retest!=null&&Math.abs(rep.retest-rep.start)<=5;
+let sc=[0,0,0,0,0,0,0,0,0,0];
+sc[0]=(r.prep.envNoise==='bad'||r.prep.calib==='bad')?0:prepScore('env');
+sc[1]=prepScore('subject');sc[2]=prepScore('instruction');sc[3]=prepScore('transducer');
+sc[4]=Math.max(0,8-(r.prep.pulse&&!r.chartChecks?.pulse?4:0)-Math.min(4,r.toneErr));
+sc[5]=r.fam?.ok?Math.max(0,8-Math.min(2,r.fam.err||0)):Math.round(8*Math.min(1,(r.fam?.log.length||0)/4));
+sc[6]=Math.max(0,Math.round(20*(.45*cov+.35*hit/22+.2*Math.max(0,1-(r.wrong+r.fail+r.orderViol)/12))));
+sc[7]=hasTrig?((maskOk?6:0)+(opDone?6:0)):(maskOk?12:0);
+sc[8]=r.chartChecked?Math.round(12*Object.values(r.chartChecks).filter(Boolean).length/Object.keys(r.chartChecks).length||Math.round(12*Object.keys(r.chartChecks).length/6)):0;
+sc[9]=(repOk?6:0)+(r.relChecked?4:0);
+r.scores=sc;r.rawScore=sc.reduce((a,b)=>a+b,0);r.score=Math.min(100,Math.round(r.rawScore*100/110));r.grade=r.score>=85?'优秀':r.score>=70?'合格':'不合格';r.failExam=r.score<70;
+r.star=[60,75,90].filter(x=>r.score>=x).length;r.complete=!!(r.checked&&cov===1&&(!hasTrig||r.maskPlan.done)&&repOk);
+r.badges=[hit===22&&!r.fail&&'零失误听阈',hasTrig&&opDone&&maskOk&&'掩蔽侦探',r.max>=10&&'节奏大师',r.m===2&&r.sec<=720&&r.score>=85&&'不慌不忙'].filter(Boolean);
+r.notes=[
+ r.prep.envNoise==='bad'||r.prep.calib==='bad'?'关键违规：环境噪声超标或设备未在校准有效期内，本项 0 分。':sc[0]+'/10 · 环境噪声 Ls,max、表 2/表 3 修正、校准有效期与功能检查'+(r.prep.quiz?.env!=null?(r.prep.quiz.env===0?'（快判正确）':'（快判选错）'):'')+'。',
+ sc[1]+'/10 · 提前 5 min 到室、耳镜检查、噪声暴露询问与疲劳控制。',
+ sc[2]+'/10 · 指导语五项内容、询问是否明白、告知不适可中断。',
+ sc[3]+'/10 · 摘除饰物、拨开头发、测试人员佩戴、声孔正对耳道入口。',
+ sc[4]+'/8 · 测试音连续 1 s—2 s，间隔改变且不短于给声时程'+(r.prep.pulse?'；使用脉冲式替代刺激'+(r.chartChecks?.pulse?'并已注明':'但未在听力图注明，扣分'):'')+'。',
+ r.fam?.ok?sc[5]+'/8 · 已完成 1000 Hz 初步熟悉 4 步，最低反应级 '+r.fam.minResp+' dB HL'+(r.fam.err?'；声级判断偏差 '+r.fam.err+' 次':''):'未完成 4 步熟悉确认，不宜直接测阈。',
+ sc[6]+'/20 · 按 '+db.ruleText()+'，起始或步距偏差 '+r.wrong+' 次，提前记录已拦截 '+r.fail+' 次，顺序违规 '+r.orderViol+' 次；符合参考 ±5 dB 的测点 '+(Math.round(hit*2)/2)+'/22。',
+ hasTrig?('触发点 '+trig.length+' 项（≥40 dB HL）；结论'+(maskOk?'正确':'错误')+'，平台搜索'+(opDone?'完成':'未完成')+'；参考掩蔽级 '+r.maskPlan.expectedMask+' dB。'):('本例无 ≥40 dB HL 触发点，'+(maskOk?'正确判定无需掩蔽':'误判需要掩蔽')+'。'),
+ sc[8]+'/12 · 国标表 1 符号、直线/虚线连接、NR 箭头、右红左蓝、测试耳/频率/阈值/掩蔽级要素。',
+ sc[9]+'/10 · 1000 Hz 复测'+(repOk?'相差 '+Math.abs(rep.retest-rep.start)+' dB（≤5 dB）':'未完成或相差 >5 dB')+'；可靠性判断'+(r.relChecked?'已确认':'未确认')+'。'];
+db.h.unshift(r);save();showReport(0);celebrate();if(r.badges.length)toast(r.badges.join(' · '))}
+db.ruleText=()=>db.method?(db.rule?'简化升降法':'升降法'):(db.rule?'简化上升法':'上升法');
+const elapsed=()=>Math.floor((Date.now()-s.start)/1000);
+function elapsedFor(r){return Math.floor((Date.now()-r.start)/1000)}
+function showReport(i){report=db.h[i];view=0;go('report')}
+function result(){let r=report,prev=done(r.i).find(x=>x.start<r.start),count=22-missing(r).length;
+let historyList=map(db.h,(x,i)=>btn(esc(x.date)+'<small>病例 0'+(x.i+1)+'　'+M[x.m]+' · '+x.score+' 分</small>','showReport('+i+')',r===x?'selected':''));
+let gradeCls=r.grade==='优秀'?'':r.grade==='合格'?'warn':'bad';
+let head='<div class=headline><h1>训练报告　<span class="badge '+gradeCls+'">'+r.grade+(r.failExam?' · 需重考':'')+'</span></h1>'+row(btn('导出报告 JSON',"exportJSON(report,'report')")+btn('导出成绩 CSV','csv([report])')+btn('导出听力图记录单','csvSheet(report)')+btn('打印','print()')+btn('新训练',"go('modes')",'go'))+'</div><small>'+title(r.i)+'　·　'+M[r.m]+'　·　'+esc(r.date)+'　·　依据 '+CONFIG.standard+'</small>'+
+(r.violations?.length?'<p class=R><b>关键违规：</b>'+esc(r.violations.join('、'))+'</p>':'');
+let metrics='';
+let graph=card('<div class=headline><h3><span style="color:#375fe6">∿</span>　国标听力图</h3>'+row(map(['我的记录','参考结果','叠加对比'],(x,i)=>btn(x,'view='+i+';draw()',i===view?'on':'')))+'</div><div class=plot>'+(!count&&!view?'<p style="text-align:center">本次未记录测点，可切换到参考结果查看病例。</p>':'')+chart(r,view,false)+'</div>'+row('<b class=R>○ 右气导　△ 右气导掩蔽　&lt; 右骨导</b>　<b class=L>× 左气导　□ 左气导掩蔽　&gt; 左骨导</b>　<small>NR 向下箭头；1 倍频程 = 20 dB</small>')+(view===2?'<small>虚线为参考气导，琥珀圈标记与参考值不同的测点。</small>':'')+'<h3 style="margin-top:18px">听力图记录单</h3>'+sheetTable(r));
+let review=card('<h3>评分与复盘　<span style="color:#db941c">'+stars(r.star)+'</span></h3><p>'+['建议回到教学模式练习','继续练习判定条件','整体扎实，复查失分项','操作规范，继续巩固'][r.star]+'　'+(prev?'上次 '+prev.score+' 分':'首次练习')+'　'+r.badges.join(' · ')+'</p><p><small>等级判定：85—100 优秀；70—84 合格；低于 70 不合格（存在关键违规需重考）。原评分表各项分值合计 110 分，此处按满分 100 分等比折算（原始 '+r.rawScore+' / 110）。</small></p>'+
+map(N,(x,i)=>'<details '+(r.scores[i]<W[i]?'open':'')+'><summary>'+(i+1)+'. '+x+'　'+r.scores[i]+' / '+W[i]+'　<small>条款 '+CLAUSE[i]+'</small></summary><progress max="'+W[i]+'" value="'+r.scores[i]+'"></progress><p>'+(r.notes[i]||'')+'</p></details>')+timeline(r));
+return '<div class=report><aside><h3>训练历史</h3>'+historyList+'</aside><div class=sheet>'+head+graph+review+row(btn('教学重练','choose(0,report.i)','go')+btn('再看撒花','celebrate()')+btn('返回首页',"go('home')"))+'<p>本报告为教学模拟评分，不等同于课程实操考核成绩，也不代表临床操作能力。</p></div></div>'}
+function errors(h){return N.map((x,i)=>[x,h.filter(r=>r.scores?.[i]<W[i]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x.join(' · ')+' 次')}
+function rows(){return filter<0?db.h:done(filter)}
+function historyPage(){let h=rows(),i=filter<0?h[0]?.i??0:filter,list=done(i).reverse(),pts=list.map((r,j)=>[20+390*j/Math.max(1,list.length-1),125-r.score])
+return row('<h2>历史与趋势</h2>'+select(['全部病例',...C.map(c=>c[0])],filter+1,'filter=+this.value-1;draw()')+btn('导出全部记录 JSON',"exportJSON(db,'history')")+btn('导出 CSV','csv(rows())')+btn('清除本机数据','clearDialog()','R'))+pair(card(title(i)+' · 分数走势'+svg('<polyline fill="none" stroke="#375fe6" points="'+pts.join(' ')+'"/>'+map(pts,([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#375fe6"/><text x="'+x+'" y="'+(y-8)+'">'+(125-y)+'</text>'),440,150))+card('四类病例平均分'+svg(map(C,(_,j)=>{let a=done(j),v=Math.round(a.reduce((t,r)=>t+r.score,0)/(a.length||1));return '<rect fill="#375fe6" x="'+(25+110*j)+'" y="'+(120-v)+'" width="55" height="'+v+'"/><text x="'+(38+110*j)+'" y="'+(115-v)+'">'+(a.length?v:'—')+'</text><text x="'+(40+110*j)+'" y="143">0'+(j+1)+'</text>'}),440,150)))+card('常见失分项　'+errors(h).join('　')+(h.length?map(h,r=>line(r.date+'　'+title(r.i)+'　'+M[r.m]+'　'+time(r.sec),btn(r.score+' 分 '+stars(r.star),'showReport('+db.h.indexOf(r)+')'))):'<p>暂无练习记录</p>'))}
+function clearDialog(){if(s)return toast('请先提交当前训练');modal('输入“清除”以删除本机档案与记录<input oninput="this.nextElementSibling.disabled=this.value!==\'清除\'"><button disabled onclick="wipe()">确认清除</button>')}
+function wipe(){localStorage.removeItem(K);location.reload()}
+/* ---------- 导出：过程 / 报告 JSON 与测点 CSV（沿用科学化修订版思路） ---------- */
+const EXPORT_VERSION='1.0.0';
+function download(name,data,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function csvCell(v){let t=String(v??'');if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}
+function dl(name,rows){download(name,'\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+function exportStamp(){let d=new Date(),p=n=>String(n).padStart(2,'0');return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())}
+function exportJSON(data,kind){let pack={format:'soundLab-record',version:EXPORT_VERSION,kind,standard:CONFIG.standard,exportedAt:new Date().toISOString(),record:data};download('声研室-'+kind+'-'+exportStamp()+'.json',JSON.stringify(pack,null,2),'application/json;charset=utf-8');toast('已导出'+({process:'当前训练过程',report:'训练报告',history:'全部训练记录',patient:'听力解读清单'}[kind]||'')+' JSON')}
+function csv(h){dl('实训成绩.csv',[['日期','病例','模式','用时','总分','等级','星级','关键违规',...N],...h.map(r=>[r.date.replaceAll(',',' '),title(r.i),M[r.m],time(r.sec),r.score,r.grade||'',r.star,(r.violations||[]).join('；'),...r.scores])])}
+function csvSheet(r){let list=keys.concat([40,50].flatMap(t=>ACSEQ.map(f=>10*t+f))).map(k=>r.pts[k]).filter(Boolean);
+dl('听力图记录单.csv',[['版本','日期','病例','模式','耳别','频率(Hz)','传导','是否掩蔽','结果类型','听阈或NR测试级(dB HL)','掩蔽级(dB HL)','判定规则','备注'],...list.map(p=>[EXPORT_VERSION,r.date||'',title(r.i),M[r.m],['右','左'][Math.floor(p.k/10)%2]+'耳',F[p.k%10],p.k>=20&&p.k<40?'骨导(乳突)':'气导',p.k>=40||p.maskLvl?'加掩蔽':'无掩蔽',p.nr?'NR':'阈值',p.nr?120:p.l,p.maskLvl??'',p.rule||'',r.unreliable?.includes(p.k)?'不可靠·已注明':''])])}
+function ptExportJSON(){let a=ptAnalyse(),ad=ptAdvice(a);
+exportJSON({source:pt.src>=0?{index:pt.src,name:C[pt.src][0]}:'手动录入',input:{right:pt.R,left:pt.L},analysis:a,scenes:pt.needs.map(i=>PT_SCENES[i]),visit:['尚未就诊','已就诊，暂未干预','已佩戴助听器','不确定该怎么办'][pt.visit]||'未填',goal:['听清家人说话','看电视与通话','工作沟通','明确是否需要助听器','减轻耳鸣困扰'][pt.goal]||'未填',advice:ad.items.map(([t,b,cls])=>({title:t,body:b,level:cls})),disclaimer:'教学演示原型，不构成诊断或干预建议，请以临床检查为准'},'patient')}
+function help(){if(s?.m===2&&s.start)return toast('空格呈现，方向键调级或换频，R 记录');modal('<h2>国标操作与模拟规则</h2><p><b>依据：'+CONFIG.standard+'《声学 测听方法 第 1 部分：纯音气导和骨导测听法》。</b>空格呈现，↑ ↓ 调级，← → 换频率，Q 切耳，W 切换气导/骨导，R 记录。</p>'+
+'<p><b>1 测试前准备（条款 4.3、4.6、5.1—5.3、11.1）</b>：环境噪声不超过表 2/表 3 的 Ls,max（压耳式查表 2，其他耳机按表 3 平均声衰减修正；最小听阈级非 0 dB 时表值加该级）；听力计在 GB/T 7341.1、ISO 389 校准有效期内；受试者提前 5 min 到室并完成耳镜检查；指导语含五项内容；由测试人员佩戴耳机、声孔正对耳道入口。</p>'+
+'<p><b>2 测试音与熟悉（6.2.1、6.2.2）</b>：连续发送 1 s—2 s，间隔改变且不短于时程；脉冲式替代刺激宜在听力图注明。熟悉阶段：1000 Hz 清晰可闻级（正常者如 40 dB）→ 20 dB/档降至无反应 → 10 dB/档升至有反应 → 同级复现确认。</p>'+
+'<p><b>3 频率顺序与阈值搜寻（6.1、6.2.3.2、6.2.4.3）</b>：先测较灵敏耳，1000→2000→4000→8000→500→250 Hz，先测耳 1000 Hz 复测一次；本模拟初始声级固定为 40 dB HL（教学示例起始级；真机应结合熟悉最低反应级或上一频率阈值设定起始级），未反应 +5 dB、有反应 −10 dB。'+db.ruleText()+'。点击「呈现刺激」不会自动更改声级，声级只由面板按钮或键盘 ↑↓（±5 / ±10 dB）控制；若步距与建议不符，面板下方会给出提示并记入过程记录。若 5 次上升中同一声级反应少于 3 次，在最后反应级 +10 dB 重发后重复常规步骤。最后重复 1000 Hz，相差 ≤5 dB 可测另一耳；同一频率最低反应级相差估计 >10 dB 认为不可靠，宜复测并注明。</p>'+
+'<p><b>4 对侧掩蔽（6.2.3.2、6.2.3.3）</b>：任一测试耳任一频率听阈级 ≥40 dB HL 时，对侧耳须加掩蔽；以平台搜索法确定正确掩蔽级：初始有效掩蔽级为非测试耳听阈级，逐步加噪声（+5 dB），直至掩蔽噪声增加 10 dB 以上仍能听到纯音且无需加大纯音级，记下正确掩蔽级与听阈。过掩蔽可用插入式耳机降低。</p>'+
+'<p><b>5 听力图符号（第 10 章、表 1）</b>：右耳红色、左耳蓝色；气导无掩蔽 ○ / ×，气导加掩蔽 △ / □；骨导无掩蔽（乳突）&lt; / &gt;，骨导加掩蔽（乳突）[ / ]；气导相邻点直线连接，骨导虚线连接；最大输出无反应画向下箭头。频率轴 1 倍频程 = 听力级轴 20 dB。</p>'+
+'<p><b>6 评分与等级（8.2、8.3）</b>：环境与设备核查 10、受试者准备 10、指导语 10、换能器佩戴 10、测试音发送 8、初步熟悉 8、阈值搜寻 20、掩蔽判断与操作 12、听力图记录 12、复测与可靠性判断 10，原表各项分值合计 110 分，系统按满分 100 分等比折算。85—100 优秀，70—84 合格，低于 70 不合格（关键违规需重考）。</p>'+
+'<p><b>方法设置</b>：'+select(['上升法（默认）','升降法'],db.method,'db.method=+this.value;save()')+'　'+select(['严格判定（5 升 3 同 / 3 升 3 降）','简化判定（3 升 2 同 / 2 升 2 降）'],db.rule,'db.rule=+this.value;save()')+'</p>'+
+'<p><b>导出与备份</b>：训练过程中可随时点击「导出当前过程 JSON」，完整保存准备判断、呈现轨迹、测点与阶段状态；训练报告页可导出「报告 JSON」「成绩 CSV」「听力图记录单 CSV」；历史页可导出全部记录 JSON 与成绩 CSV；患者端行动清单支持 CSV 与 JSON。CSV 带 UTF-8 BOM 并转义公式字符；JSON 含版本号、标准依据与导出时间，可用于复盘、教师核查或跨浏览器留存。记录仅存于本机浏览器，清理浏览器数据前请先导出。</p>'+
+'<p><b>教学模拟说明</b>：应答按病例预设听阈生成（达到参考值应答概率 90%，低 5 dB 为 35%，另有 3% 假阳性/假阴性翻转）；掩蔽阶段的教学模拟假设耳间衰减 40 dB、压耳式过掩蔽余量 30 dB，仅用于演示平台搜索，非国标给定值。未掩蔽气导 ≥40 dB HL 的虚拟结果按交叉听觉受污染处理，加掩蔽后以该耳骨导/真值为参考。为便于快速练习，模拟提示音为约 0.4 s 的短音、应答在 1 s 内显示；真机给声仍须按 6.2.1 连续 1 s—2 s、间隔改变且不短于给声时程执行。提示音为非校准音量。'+$('legal').textContent+'</p>')}
+document.addEventListener('keydown',e=>{if((e.key==='ArrowUp'||e.key==='ArrowDown')&&page==='run')e.preventDefault();if(page!=='run'||![0,1,2,3].includes(s.j)||$('pop').open||busy||e.target.tagName==='INPUT')return;
+if(s.j===0){if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();qNext()}else if(e.key==='ArrowLeft'){e.preventDefault();setQPage((s.qPage||0)-1)}return}
+if((e.key==='s'||e.key==='S'||e.key==='f'||e.key==='F')&&!e.repeat&&s.j!==1){e.preventDefault();inc((e.key==='s'||e.key==='S')?s.d:-s.d);return}let f=({' ':s.j===1?fireFam:fire,arrowup:()=>s.j===1?null:inc(s.d),arrowdown:()=>s.j===1?null:inc(-s.d),arrowleft:()=>s.j===1?null:change(s.e,s.f-1),arrowright:()=>s.j===1?null:change(s.e,s.f+1),q:()=>s.j===1?null:change(1-s.e,s.f),w:()=>s.j===1?null:jump(s.j===2?3:2),r:()=>s.j===1?null:record})[e.key.toLowerCase()];if(f){e.preventDefault();if(!e.repeat)f()}})
+/* ---------- 患者端：听力解读与康复引导原型 ---------- */
+const PT_STEPS=[['选择听力图','示例或手动录入'],['通俗解读','看得懂的听力结果'],['需求评估','结合生活场景'],['行动清单','就医与康复引导']];
+const PT_SCENES=['多人聚餐或会议室','看电视需要调大音量','打电话听不清','听不清儿童或女性说话','噪声环境下交谈','持续耳鸣'];
+const WHO=v=>v<20?['正常','<20']:v<35?['轻度','20–34']:v<50?['中度','35–49']:v<65?['中重度','50–64']:v<80?['重度','65–79']:['极重度','≥80'];
+const pta=a=>Math.round((a[1]+a[2]+a[3]+a[4])/4);
+function ptLoad(i){pt.src=i;pt.custom=false;pt.R=[...C[i][5]];pt.L=[...C[i][6]];pt.needs=[];pt.visit=-1;pt.goal=-1;draw()}
+function ptEdit(e,f,v){pt.custom=true;pt.src=-1;(e?pt.L:pt.R)[f]=+v;draw()}
+function ptStep(i){pt.step=Math.max(0,Math.min(3,i));draw();scrollTo(0,0)}
+function ptNeed(i){pt.needs=pt.needs.includes(i)?pt.needs.filter(x=>x!==i):pt.needs.concat(i);draw()}
+function ptVisit(i){pt.visit=i;draw()}
+function ptGoal(i){pt.goal=i;draw()}
+function ptAnalyse(){let R=pt.R,L=pt.L,pR=pta(R),pL=pta(L),better=Math.min(pR,pL),asym=Math.abs(pR-pL),
+ hiR=(R[4]+R[5])/2,hiL=(L[4]+L[5])/2,loR=(R[0]+R[1])/2,loL=(L[0]+L[1])/2,
+ notch=e=>e[4]-e[3]>=15&&e[4]>=e[5]-5,
+ unilateral=(pR>=60&&pL<25)||(pL>=60&&pR<25),
+ bands=[['低频 250–500 Hz','男声底色、关门声、音乐低音',(Math.min(R[0],L[0])+Math.min(R[1],L[1]))/2],
+        ['中频 1k–2k Hz','面对面交谈、电话（言语核心）',(Math.min(R[2],L[2])+Math.min(R[3],L[3]))/2],
+        ['高频 4k–8k Hz','辅音 s/sh/f、儿童与女声、噪声下聆听',(Math.min(R[4],L[4])+Math.min(R[5],L[5]))/2]],
+ plain=[];
+ plain.push('右耳平均听阈 '+pR+' dB HL（'+WHO(pR)[0]+'），左耳 '+pL+' dB HL（'+WHO(pL)[0]+'）。按较好耳计算，整体属于「'+WHO(better)[0]+'」范围（WHO 2021，500/1k/2k/4 kHz 均值）。');
+ let hiGap=Math.min(hiR,hiL)-Math.min(loR,loL);
+ if(hiGap>=15)plain.push('高频（4k、8k）比低频差 '+Math.round(hiGap)+' dB：门铃、鸟叫、女声与儿童说话中的轻声辅音更容易漏听，嘈杂环境里辨别说话会更费力。');
+ else plain.push('各频率听阈变化较平缓，高频与低频差异不明显。');
+ if(notch(R)||notch(L))plain.push('在 4 kHz 附近出现明显凹陷（噪声性切迹），常与长期噪声接触有关，建议重点做好护耳并定期复查。');
+ if(unilateral)plain.push('两耳听阈相差 '+asym+' dB，属于明显单侧差异：建议尽快就诊，排查耵聍栓塞、中耳病变或听神经等单侧原因。');
+ else if(asym>=15)plain.push('两耳相差 '+asym+' dB，存在不对称，建议在临床检查中向医生说明。');
+ return {pR,pL,better,asym,unilateral,notch:notch(R)||notch(L),grade:WHO(better),bands,plain}}
+function ptAdvice(a){let urgent=a.unilateral||a.asym>=30||a.better>=50,
+ level=a.unilateral?'单侧明显下降':a.better<20?'正常范围':a.better<35?'轻度':a.better<50?'中度':a.better<65?'中重度':'重度及以上',
+ items=[];
+ if(urgent)items.push(['尽快就诊','建议 1—2 周内到耳鼻喉科或听力中心，完成耳镜、声导抗、纯音气导与骨导测听（必要时掩蔽）、言语识别率检查；单侧或明显不对称者由医生判断是否需要影像学检查。','bad']);
+ else if(a.better>=20)items.push(['专业听力评估','建议预约规范纯音测听与言语测听，由听力师结合您的生活需求评估是否需要助听器干预及康复训练。','warn']);
+ else items.push(['保持与预防','目前无需助听设备；建议 1—2 年复查一次听力，噪声暴露环境坚持佩戴合格护耳器。','']);
+ if(a.better>=20&&a.better<65)items.push(['助听器认知','助听器需经专业验配与调试（含真耳分析、适应期随访），不建议自行网购放大设备或按网络音量自行使用；双耳均有下降时通常以双耳验配效果更佳。','']);
+ if(a.better>=65)items.push(['综合干预','重度及以上下降应尽快完成全面评估，由耳科与听力师共同制定助听器或其他听觉重建方案，并配合言语康复训练。','']);
+ if(a.notch)items.push(['噪声防护','在 ≥85 dB 环境佩戴降噪耳塞或耳罩，控制连续暴露时长，远离突发爆震；耳机遵循「60% 音量、60 分钟」原则。','warn']);
+ items.push(['沟通技巧（给家属）','面对面交谈、光线充足不背光；放慢语速、保持自然口型，不必大声喊；先引起注意再说话；降低电视与背景噪声，重要内容换种说法确认。','']);
+ items.push(['随访计划','干预后 1 个月、3 个月复诊调试；未干预者每 6—12 个月复查听力图，记录「日期 / 右耳 / 左耳 / 主要困扰」，便于对比变化。','']);
+ return {urgent,level,items}}
+function ptChart(){let pts={};for(let e=0;e<2;e++)for(let f=0;f<6;f++)pts[10*e+f]={k:10*e+f,l:(e?pt.L:pt.R)[f]};
+return '<div class=pt-chart>'+chart({pts},0,false)+'</div><div class=check>红 ○ 右耳　蓝 × 左耳　·　点位越靠下，表示需要更大的声音才能听见 · 黄色区域为言语频率区</div>'}
+function ptSteps(){return '<div class=pt-steps>'+map(PT_STEPS,(x,i)=>btn((i+1)+'. '+x[0]+'<small>'+x[1]+'</small>','ptStep('+i+')',pt.step===i?'on':'done'))+'</div>'}
+function ptStep1(){let inputs=e=>'<div class=pt-input>'+map(F,(f,i)=>'<label>'+f+' Hz<select onchange="ptEdit('+e+','+i+',+this.value)">'+map(Array.from({length:25},(_,k)=>k*5),v=>'<option value="'+v+'" '+((e?pt.L:pt.R)[i]===v?'selected':'')+'>'+v+'</option>')+'</select></label>')+'</div>';
+return '<div class=pt-hero><h1>听力图解读与康复引导</h1><p>把专业听力图翻译成看得懂的日常说明，帮您判断下一步该做什么：是否需要就医、怎样保护听力、如何与家人更好沟通。</p></div>'+
+'<h3>先选一份听力图</h3><div class=pt-grid>'+map(C,(c,i)=>card('<div class=pt-case><b>示例 0'+(i+1)+' · '+c[0]+'</b><small>'+c[2]+'　·　'+c[4]+'</small><p>'+c[3]+'</p>'+btn('使用这份示例 →','ptLoad('+i+')',pt.src===i?'on':'go')+'</div>'))+
+card('<div class=pt-case><b>手动录入听力图</b><small>已有纯音测听结果时，可填入双耳 6 个频率的气导听阈</small><p>右耳（dB HL）</p>'+inputs(0)+'<p>左耳（dB HL）</p>'+inputs(1)+btn('按录入结果解读 →','ptStep(1)',pt.custom?'go':'off')+'</div>')+'</div>'+
+'<div class=pt-nav>'+btn('开始通俗解读 →','ptStep(1)','go')+'</div>'}
+function ptStep2(){let a=ptAnalyse(),src=pt.src>=0?'示例 0'+(pt.src+1)+' · '+C[pt.src][0]:'手动录入的听力图';
+return '<div class=headline><h2>通俗解读　<small>'+src+'</small></h2>'+btn('更换听力图','ptStep(0)')+'</div>'+
+'<div class=pt-kv>'+card('<small>右耳平均（PTA）</small><b>'+a.pR+'</b><span class=tag '+(a.pR>=35?'bad':a.pR>=20?'warn':'')+'>'+WHO(a.pR)[0]+'</span>')+
+card('<small>左耳平均（PTA）</small><b>'+a.pL+'</b><span class=tag '+(a.pL>=35?'bad':a.pL>=20?'warn':'')+'>'+WHO(a.pL)[0]+'</span>')+
+card('<small>较好耳整体分级</small><b style="font-size:18px">'+a.grade[0]+'</b><small>'+a.grade[1]+' dB HL</small>')+'</div>'+
+'<div class=pt-grid>'+card('<b>您的听力图</b>'+ptChart())+
+card('<b>这些数字意味着什么</b>'+map(a.plain,x=>'<div class=pt-note>'+x+'</div>')+
+'<b>不同频率对日常声音的影响</b><table><tr><th>频段<th>常见声音<th>较好耳情况</tr>'+map(a.bands,([name,scene,v])=>'<tr><td>'+name+'<td>'+scene+'<td>'+(v<25?'基本正常':v<40?'轻度受影响':'明显受影响')+'</td></tr>')+'</table>')+'</div>'+
+(a.unilateral?'<div class=pt-warn><b>需要留意：</b>两耳差异明显，建议尽快由耳科医生明确原因，不要仅凭本页自我判断。</div>':'')+
+'<div class=pt-nav>'+btn('← 上一步','ptStep(0)')+btn('下一步：结合生活场景 →','ptStep(2)','go')+'</div>'}
+function ptStep3(){let a=ptAnalyse();
+return '<div class=headline><h2>结合您的实际困扰</h2><small>用于生成更贴合需求的行动清单</small></div>'+
+card('<b>1. 哪些场景最困扰您？（可多选）</b><div class=pt-opts>'+map(PT_SCENES,(x,i)=>btn(x,'ptNeed('+i+')',pt.needs.includes(i)?'on':''))+'</div>')+
+'<div class=pt-grid>'+card('<b>2. 目前的处理方式</b><div class=pt-opts>'+map(['尚未就诊','已就诊，暂未干预','已佩戴助听器','不确定该怎么办'],(x,i)=>btn(x,'ptVisit('+i+')',pt.visit===i?'on':''))+'</div>')+
+card('<b>3. 最希望改善什么？</b><div class=pt-opts>'+map(['听清家人说话','看电视与通话','工作沟通','明确是否需要助听器','减轻耳鸣困扰'],(x,i)=>btn(x,'ptGoal('+i+')',pt.goal===i?'on':''))+'</div>')+'</div>'+
+'<div class=pt-nav>'+btn('← 上一步','ptStep(1)')+btn('生成我的行动清单 →','ptStep(3)','go')+'</div>'}
+function ptStep4(){let a=ptAnalyse(),ad=ptAdvice(a),scenes=pt.needs.map(i=>PT_SCENES[i]);
+return '<div class=headline><h2>您的行动清单　<span class="pt-tag '+(ad.urgent?'bad':'warn')+'">'+ad.level+'</span></h2>'+
+row(btn('打印 / 存为 PDF','print()')+btn('导出清单 CSV','ptExport()','go')+btn('导出清单 JSON','ptExportJSON()'))+'</div>'+
+card('<b>建议优先级</b>'+map(ad.items,([title,body,cls])=>'<div class=pt-note><span class="pt-tag '+cls+'">'+title+'</span>　'+body+'</div>')+
+(scenes.length||pt.goal>=0?'<p><b>您勾选的场景：</b>'+(scenes.length?scenes.join('、'):'未选择')+(pt.goal>=0?'　·　<b>期望目标：</b>'+['听清家人说话','看电视与通话','工作沟通','明确是否需要助听器','减轻耳鸣困扰'][pt.goal]:'')+'</p>':''))+
+'<div class=pt-grid>'+card('<b>就诊时可携带的信息</b><ul class=pt-list>'+
+'<li>双耳各频率气导听阈（右耳 / 左耳，dB HL）</li><li>平均听阈 PTA 与分级：右 '+a.pR+' dB、左 '+a.pL+' dB</li>'+
+'<li>主要困扰场景与出现时长'+(scenes.length?'：'+scenes.join('、'):'')+'</li>'+
+'<li>噪声接触史、耳毒性用药史、家族史与耳鸣情况</li><li>既往耳镜、声导抗、听力图或助听器记录</li></ul>')+
+card('<b>安全与边界说明</b><div class=pt-warn>本页依据示例听力图与 WHO 2021 分级生成通俗说明，仅用于教学演示与就诊前准备，<b>不构成诊断、处方或助听器验配建议</b>。真实听力损失的原因、程度与干预方案，必须由具备资质的耳科医生与听力师通过临床检查确定。</div>'+
+'<p><small>所有输入只留在本机浏览器，不上传、不记录真实个人信息；请勿在本演示中填写患者身份信息。页面不播放校准声音，不能用普通耳机替代纯音听力计。</small></p>')+'</div>'+
+'<div class=pt-nav>'+btn('← 返回修改','ptStep(2)')+btn('回到专业训练端',"go('home')",'go')+'</div>'}
+function patientPage(){return '<div class=pt-wrap>'+ptSteps()+[ptStep1,ptStep2,ptStep3,ptStep4][pt.step]()+'<div class=pt-disclaimer>教学演示原型 · 依据 GB/T 16296.1—2018 听力图规范与 WHO 2021 成人听力损失分级 · 不构成诊断</div></div>'}
+function ptExport(){let a=ptAnalyse(),ad=ptAdvice(a),R=pt.R,L=pt.L;
+dl('听力解读与行动清单.csv',[['项目','内容'],['来源',pt.src>=0?'示例 '+(pt.src+1)+' '+C[pt.src][0]:'手动录入'],
+...F.map((f,i)=>[f+' Hz (dB HL)','右耳 '+R[i]+' / 左耳 '+L[i]]),
+['右耳 PTA',a.pR+' dB HL · '+WHO(a.pR)[0]],['左耳 PTA',a.pL+' dB HL · '+WHO(a.pL)[0]],
+['较好耳分级',a.grade[0]+'（'+a.grade[1]+' dB HL）'],['主要困扰场景',pt.needs.map(i=>PT_SCENES[i]).join('、')],
+['目前处理',['尚未就诊','已就诊，暂未干预','已佩戴助听器','不确定该怎么办'][pt.visit]||'未填'],
+['期望目标',['听清家人说话','看电视与通话','工作沟通','明确是否需要助听器','减轻耳鸣困扰'][pt.goal]||'未填'],
+...ad.items.map(([t,b])=>[t,b]),['免责声明','教学演示原型，不构成诊断或干预建议，请以临床检查为准']])}
+function ptHelp(){modal('<h2>使用说明</h2><p>本页为「听力图解读与康复引导」演示原型，分四步：选择示例或手动录入双耳 6 个频率的气导听阈 → 查看通俗解读与 WHO 2021 分级 → 勾选生活困扰与目标 → 生成可打印、可导出的行动清单。</p><p>点击顶部「专业训练」可切换到纯音测听学生端，体验完整国标操作流程与 10 项评分。所有数据仅保存在本机浏览器，不用于真人听力检测。</p>')}
+
+function routeBar(){$('path').innerHTML=''}
+function celebrate(){document.querySelector('.celebrate')?.remove();let el=document.querySelector('.ring b');if(!el)return
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return toast('训练已结算 · '+report.score+' 分')
+ let box=document.createElement('div');box.className='celebrate';box.setAttribute('aria-hidden','true');document.body.append(box)
+ let score=report.score,start=performance.now()
+ function count(t){let f=Math.min(1,(t-start)/900);el.textContent=Math.round(score*(1-(1-f)**3));if(f<1)requestAnimationFrame(count)}
+ requestAnimationFrame(count);el.closest('section').animate([{transform:'scale(.78)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:650})
+ for(let i=0;i<(innerWidth<600?85:165);i++){let q=document.createElement('i'),side=i%2,x=side?innerWidth:0,y=innerHeight*.64,dx=(side?-1:1)*innerWidth*(.08+Math.random()*.95),h=innerHeight*(.55+Math.random()*.94)
+ q.style.cssText='width:8px;height:'+(6+Math.random()*11)+'px;border-radius:'+(i%4?'2px':'50%')+';background:'+['#09ae92','#ffba33','#f46767','#538ffa','#a07afa'][i%5]
+ box.append(q);q.animate(Array.from({length:31},(_,k)=>{let t=k/30;return {transform:'translate('+(x+dx*t+12*Math.sin(12*t))+'px,'+(y-4*h*t*(1-t)+innerHeight*.52*t*t)+'px) rotate('+(t*1100)+'deg) rotateY('+(t*820+i)+'deg)',opacity:Math.min(1,(1-t)*5)}}),{duration:1900+Math.random()*1300,delay:Math.random()*480})}
+ setTimeout(()=>box.remove(),3800)}
+const speechPanelBase=speechPanel;speechPanel=function(){speechPanelBase();let p=$('pop');if(p&&speechTrial){let note=speechTrial.mode==='SRT'?'SRT流程：以1000 Hz纯音阈值上方约20 dB HL开始。正确后降10 dB，错误后升5 dB，接近50%正确点时复核。':'WRS流程：固定在舒适的高于1000 Hz阈值声级，逐词呈现并计分。';let n=document.createElement('div');n.className='rulebox';n.innerHTML='<b>本模式操作依据</b><br>'+note+'<br><small>测试耳、材料来源、给声级、评分方式和掩蔽条件均应记录。</small>';let h=p.querySelector('h2');if(h)h.after(n)}};
+const platformBase=platform;platform=()=>'<section class="mask-guide"><h2>你现在要做什么</h2><div class="mask-guide-steps"><span><b>1</b>给测试耳发测试音</span><span><b>2</b>给非测试耳加掩蔽噪声</span><span><b>3</b>根据反馈调整</span><span><b>4</b>达到平台后记录</span></div><p>每次点击“呈现刺激”后，先看被试是否听见测试音。听不见时先增加测试音，听得见时逐步增加掩蔽噪声。掩蔽噪声增加至少 10 dB，测试音仍能听见且测试音级不变时，平台成立。</p></section>'+platformBase();
+const MASK_CASES=[['病例 A · 传导性差异','右耳气导 60 dB HL，右耳骨导 20 dB HL，测试 2000 Hz','右耳','左耳',60,35,60],['病例 B · 单侧重度听力损失','右耳气导 80 dB HL，左耳气导 15 dB HL，测试 4000 Hz','右耳','左耳',80,15,80],['病例 C · 不需要掩蔽','右耳气导 30 dB HL，左耳气导 25 dB HL，测试 1000 Hz','右耳','左耳',30,25,30],['病例 D · 噪声切迹练习','右耳气导 45 dB HL（4000 Hz 噪声切迹），左耳气导 20 dB HL，测试 4000 Hz','右耳','左耳',45,20,45]];
+let maskPractice={case:0,mask:0,tone:0,log:[],reply:null,done:false};
+function standaloneMask(){let c=MASK_CASES[maskPractice.case],need=c[4]>=40,initial=c[5]+10;maskPractice.mask=need?(maskPractice.mask||initial):0;maskPractice.tone=maskPractice.tone||c[4];let p=maskPractice,plateau=p.log.length>=3&&p.log.slice(-3).every(x=>x.heard&&x.tone===p.tone)&&p.log.at(-1).mask-p.log[0].mask>=10;modal('<h2>独立掩蔽训练</h2><p>先选择病例，再独立完成掩蔽操作。前置气导、骨导结果已由病例提供。</p><label>选择患者情境<select onchange="maskPractice.case=+this.value;maskPractice.mask=0;maskPractice.tone=0;maskPractice.log=[];maskPractice.reply=null;standaloneMask()">'+MASK_CASES.map((x,i)=>'<option value="'+i+'" '+(i===p.case?'selected':'')+'>'+x[0]+'</option>').join('')+'</select></label><div class=rulebox><b>'+c[0]+'</b><br>'+c[1]+'<br><b>测试耳</b> '+c[2]+'　<b>非测试耳</b> '+c[3]+'<br><b>掩蔽判断</b> '+(need?'需要掩蔽：测试耳气导 ≥40 dB HL':'暂不需要掩蔽：请先说明判断')+'</div><div class=mask-practice-grid><div><h3>当前设置</h3><p>测试音级 <b class=big>'+p.tone+' dB HL</b></p><p>掩蔽噪声 <b class=big>'+p.mask+' dB HL</b></p><div class=row>'+btn('噪声 −5','maskAdjust(-5)')+btn('噪声 +5','maskAdjust(5)')+btn('测试音 −5','maskTone(-5)')+btn('测试音 +5','maskTone(5)')+'</div>'+btn('呈现测试音 + 掩蔽噪声','maskPresent()','go wide')+'</div><div><h3>被试反馈</h3><div class=signal-box>'+(p.reply||'尚未呈现刺激')+'</div><table><tr><th>#<th>掩蔽级<th>测试音<th>反馈</tr>'+p.log.slice().reverse().map((x,i)=>'<tr><td>'+ (p.log.length-i) +'<td>'+x.mask+'<td>'+x.tone+'<td>'+(x.heard?'听见':'未听见')+'</tr>').join('')+'</table></div></div><div class=rulebox><b>平台判定</b>：掩蔽噪声增加至少 10 dB，测试音级保持不变且被试仍听见。当前状态：'+(plateau?'已达到平台，可以记录':'尚未达到平台')+'</div>'+btn('记录正确掩蔽级','maskSave()',plateau?'hot wide':'wide off')+btn('退出训练','$("pop").close()')+'<p class=mini>训练依据：平台搜索法。正式临床测试需使用校准设备，由受训合格人员完成。</p>')}
+function maskAdjust(d){maskPractice.mask=Math.max(0,Math.min(120,maskPractice.mask+d));standaloneMask()}
+function maskTone(d){maskPractice.tone=Math.max(-10,Math.min(120,maskPractice.tone+d));standaloneMask()}
+function maskPresent(){let p=maskPractice,c=MASK_CASES[p.case],heard=p.tone<=c[6]+10&&p.mask<c[4]+20;p.log.push({mask:p.mask,tone:p.tone,heard});p.reply=heard?'听见测试音':'未听见测试音';standaloneMask()}
+function maskSave(){let p=maskPractice;if(p.log.length<3)return toast('请至少呈现 3 次刺激后再判断平台');p.done=true;toast('已记录独立掩蔽训练结果');standaloneMask()}
+/* ---------- 临床决策版独立掩蔽面板 ---------- */
+function standaloneMask(){
+  let c=MASK_CASES[maskPractice.case], need=c[4]>=40, p=maskPractice;
+  p.mask=need?(p.mask||c[5]+10):0; p.tone=p.tone||c[4];
+  let plateau=p.log.length>=3&&p.log.slice(-3).every(x=>x.heard&&x.tone===p.tone)&&p.log.at(-1).mask-p.log[0].mask>=10;
+  let stage=plateau?3:p.log.length?2:1, delta=p.log.length?p.log.at(-1).mask-p.log[0].mask:0;
+  let css='<style>.mc{font-family:inherit;color:#17345d}.mc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mc-kicker{font-size:12px;color:#5270a5;letter-spacing:.08em;text-transform:uppercase}.mc-title{margin:4px 0 0;font-size:28px}.mc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:16px}.mc-card{padding:16px;border:1px solid #dce5f5;border-radius:14px;background:#fff}.mc-card h3{margin:0 0 12px;color:#17345d}.mc-decision{border-left:5px solid '+(need?'#2e67e8':'#f0a229')+';background:'+(need?'#f2f6ff':'#fff8ea')+'}.mc-metric{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mc-metric b{display:block;font-size:25px;color:#244fa9}.mc-step{display:flex;gap:8px;margin:10px 0}.mc-step span{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e8eefb;color:#5270a5;font-weight:700}.mc-step.on span{background:#315dd0;color:white}.mc-step strong{display:block}.mc-step small{color:#667895}.mc-action{background:#f8faff}.mc-action .big{font-size:34px;color:#244fa9}.mc-log{max-height:180px;overflow:auto}.mc-log table{margin:0}.mc-note{font-size:12px;color:#657792}</style>';
+  modal(css+'<div class="mc"><div class="mc-head"><div><div class="mc-kicker">MASKING LAB · 临床决策训练</div><h2 class="mc-title">掩蔽判断与平台搜索</h2><p class="mc-note">先做临床判断，再操作刺激；每一步都要能回答“为什么”。</p></div><span class="tag">'+(stage===3?'平台已建立':'操作中')+'</span></div>'+ 
+  '<div class="mc-card" style="margin-top:14px"><label><b>① 选择患者情境</b><select onchange="maskPractice.case=+this.value;maskPractice.mask=0;maskPractice.tone=0;maskPractice.log=[];maskPractice.reply=null;standaloneMask()">'+MASK_CASES.map((x,i)=>'<option value="'+i+'" '+(i===p.case?'selected':'')+'>'+x[0]+'</option>').join('')+'</select></label></div>'+ 
+  '<div class="mc-grid"><div><div class="mc-card mc-decision"><h3>② 临床判定</h3><p style="margin:4px 0 12px"><b>'+c[0]+'</b><br>'+c[1]+'</p><div class="mc-metric"><div>测试耳<b>'+c[2]+'</b></div><div>非测试耳<b>'+c[3]+'</b></div><div>测试频率<b>4000 Hz</b></div><div>掩蔽指征<b>'+(need?'需要':'暂不需要')+'</b></div></div><p class="mc-note">'+(need?'测试耳未掩蔽气导 ≥40 dB HL，存在交叉听觉风险；掩蔽噪声送非测试耳。':'未达到 ≥40 dB HL 指征。请先说出“不掩蔽”的理由，再进入练习。')+'</p></div>'+ 
+  '<div class="mc-card"><h3>③ 操作路径</h3>'+['确认测试耳与非测试耳','以非测试耳听阈 + 10 dB 起始','每次增加 5 dB，观察测试音','噪声增加 ≥10 dB 且测试音不变：平台'].map((x,i)=>'<div class="mc-step '+(i<stage?'on':'')+'"><span>'+(i+1)+'</span><div><strong>'+x+'</strong><small>'+(i===0?'避免把噪声送入测试耳':i===1?'本情境初始有效掩蔽级 '+(c[5]+10)+' dB HL':i===2?'当前累计增加 '+delta+' dB':'记录正确掩蔽级与掩蔽后阈值')+'</small></div></div>').join('')+'</div></div>'+ 
+  '<div><div class="mc-card mc-action"><h3>④ 当前操作</h3><div class="mc-metric"><div>测试音级<b class="big">'+p.tone+' <small>dB HL</small></b></div><div>掩蔽噪声<b class="big">'+p.mask+' <small>dB HL</small></b></div></div><div class="row" style="margin-top:14px">'+btn('噪声 −5','maskAdjust(-5)')+btn('噪声 +5','maskAdjust(5)','go')+'</div><div class="row">'+btn('测试音 −5','maskTone(-5)')+btn('测试音 +5','maskTone(5)')+'</div>'+btn('呈现测试音 + 掩蔽噪声','maskPresent()','go wide')+'<p class="mc-note">临床原则：先保证测试音可听，再逐步增加噪声；不要为了“达到平台”盲目加大声级。</p></div>'+ 
+  '<div class="mc-card"><h3>⑤ 被试反馈与平台</h3><div class="signal-box">'+(p.reply||'尚未呈现刺激')+'</div><p><b>平台状态：</b>'+(plateau?'<span class="R">已建立，可记录</span>':'尚未建立 · 需要噪声增加 ≥10 dB 且测试音仍可听')+'</p><div class="mc-log"><table><tr><th>#<th>噪声<th>测试音<th>反应</tr>'+p.log.slice().reverse().map((x,i)=>'<tr><td>'+ (p.log.length-i) +'<td>'+x.mask+' dB<td>'+x.tone+' dB<td>'+(x.heard?'听见':'未听见')+'</td></tr>').join('')+'</table></div></div>'+btn('记录正确掩蔽级与听阈','maskSave()',plateau?'hot wide':'wide off')+'</div></div><p class="mc-note">训练依据：对侧掩蔽判据与平台搜索法。正式临床测试需使用经校准设备，由受训人员完成。</p></div>');
+}
+let maskPracticeMode=false;
+function maskPracticePage(){let c=MASK_CASES[maskPractice.case],p=maskPractice,need=c[4]>=40,plateau=p.log.length>=3&&p.log.slice(-3).every(x=>x.heard&&x.tone===p.tone)&&p.log.at(-1).mask-p.log[0].mask>=10,hz=[2000,4000,1000,4000][p.case],delta=p.log.length?p.log.at(-1).mask-p.log[0].mask:0;
+return '<div class="session">'+row('<h3>独立掩蔽训练　·　临床决策工作台</h3><b>情境 '+(p.case+1)+' / 4</b>'+btn('退出训练',"maskPracticeMode=false;stage(3)") )+'</div><div class="tip">先判断是否需要掩蔽，再按平台搜索法操作。噪声送非测试耳，测试音送测试耳。</div>'+pair(card('<h2>患者情境与临床判断</h2><label><b>选择患者情境</b>'+select(MASK_CASES.map(x=>x[0]),p.case,'maskPractice.case=+this.value;maskPractice.mask=0;maskPractice.tone=0;maskPractice.log=[];maskPractice.reply=null;draw()')+'</label><div class="rulebox" style="margin-top:14px"><b>'+c[0]+'</b><br>'+c[1]+'<hr><div class="mc-metric"><div>测试耳<b>'+c[2]+'</b></div><div>非测试耳<b>'+c[3]+'</b></div><div>测试频率<b>'+hz+' Hz</b></div><div>掩蔽指征<b class="'+(need?'R':'')+'">'+(need?'需要掩蔽':'暂不需要')+'</b></div></div></div><h3>临床思路</h3><div class="info">1　未掩蔽气导 ≥40 dB HL：存在交叉听觉风险。</div><div class="info">2　掩蔽噪声送入非测试耳，测试音送入测试耳。</div><div class="info">3　以非测试耳听阈为基础，逐步增加噪声并寻找平台。</div>')+card('<h2>测听控制台</h2><div class="machine"><div class="lcd"><div>'+hz+' <small>Hz</small></div><div>'+p.tone+' <small>dB HL</small></div></div><small>测试音：'+c[2]+'　|　掩蔽噪声：'+c[3]+'</small><hr><div class="mc-metric"><div>测试音级<b>'+p.tone+' dB HL</b></div><div>掩蔽噪声<b>'+p.mask+' dB HL</b></div></div><div class="row">'+btn('噪声 −5','maskAdjust(-5)')+btn('噪声 +5','maskAdjust(5)','go')+btn('测试音 −5','maskTone(-5)')+btn('测试音 +5','maskTone(5)')+'</div>'+btn('呈现测试音 + 掩蔽噪声','maskPresent()','go wide')+'<div class="signal-box">'+(p.reply||'尚未呈现刺激')+'</div></div></div>')+card('<h2>平台搜索记录</h2><div class="rulebox">当前累计噪声增加：<b>'+delta+' dB</b>　·　目标：增加 ≥10 dB 且测试音级不变、仍可听见　·　状态：<b class="'+(plateau?'R':'')+'">'+(plateau?'平台已建立':'继续搜索')+'</b></div><div class="scroll"><table><tr><th>#<th>掩蔽噪声<th>测试音<th>被试反应</tr>'+p.log.slice().reverse().map((x,i)=>'<tr><td>'+(p.log.length-i)+'<td>'+x.mask+' dB HL<td>'+x.tone+' dB HL<td>'+(x.heard?'听见':'未听见')+'</td></tr>').join('')+'</table></div>'+btn('记录正确掩蔽级与听阈','maskSave()',plateau?'hot wide':'wide off')))}
+const maskBase=mask;mask=()=>maskPracticeMode?maskPracticePage():maskBase();
+maskAdjust=function(d){maskPractice.mask=Math.max(0,Math.min(120,maskPractice.mask+d));draw()};maskTone=function(d){maskPractice.tone=Math.max(-10,Math.min(120,maskPractice.tone+d));draw()};maskPresent=function(){let p=maskPractice,c=MASK_CASES[p.case],heard=p.tone<=c[6]+10&&p.mask<c[4]+20;p.log.push({mask:p.mask,tone:p.tone,heard});p.reply=heard?'听见测试音':'未听见测试音';draw()};
+maskSave=function(){let p=maskPractice;if(p.log.length<3)return toast('请至少呈现 3 次刺激后再判断平台');p.done=true;toast('已记录独立掩蔽训练结果');draw()};
+const openModuleBase=openModule;openModule=function(j){if(j===4&&s){maskPracticeMode=true;page='run';s.j=4;draw();return}return openModuleBase(j)};
+const navBase2=nav;nav=()=>navBase2();
+const homeBase2=home;home=()=>'<section class="landing-hero"><div class="landing-kicker"><span>临床流程训练</span><span>纯音测听</span><span>掩蔽判断</span><span>听力图记录</span></div><h1>让每一次测听练习<br>都更清晰、更规范</h1><p>面向听力学学生的临床测听训练平台。通过病例情境、模拟被试反馈和过程记录，练习气导、骨导、掩蔽与听力图判读。</p><div class="landing-actions">'+btn('进入训练模式',"go('modes')",'go')+btn('了解平台特点','document.getElementById(\'platformIntro\').scrollIntoView({behavior:\'smooth\'})')+'</div></section><section id="platformIntro" class="landing-sections"><div><h2>平台特点</h2><p>以临床操作流程为主线，将测试准备、指导语、给声、反馈、阈值判定和记录整合到同一训练环境。</p></div><div><h2>使用流程</h2><p>选择训练模式 → 选择病例 → 完成测试准备 → 操作测听 → 查看反馈 → 核对听力图与报告。</p></div><div><h2>规范说明</h2><p>内容依据 GB/T 16296.1—2018、ISO 8253-1:2010 及临床培训资料整理。平台用于教学模拟，不替代校准听力计和临床听力师判断。</p></div></section>'+homeBase2();
+const homeBase3=home;home=()=>homeBase3()+'<section class="product-story"><div class="story-heading"><span>平台功能</span><h2>把临床测听流程，拆解成可练习的每一步</h2><p>从测试准备到听力图记录，平台让每一个关键动作都有提示、有反馈、可复盘。</p></div><div class="story-grid"><article><i>01</i><h3>气导与骨导测听</h3><p>选择耳别和频率，按标准升降法呈现纯音，根据被试反馈逐步寻找听阈。</p></article><article><i>02</i><h3>模拟被试反馈</h3><p>通过“听见、未听见”等反馈练习临床判断，训练给声节奏和声级调整。</p></article><article><i>03</i><h3>听力图与训练报告</h3><p>自动记录测试点，生成听力图和过程报告，帮助发现漏测、误判与操作不规范。</p></article></div><div class="story-how"><h2>使用平台只需四步</h2><div><b>1</b><span>选择训练模式</span><b>2</b><span>选择病例情境</span><b>3</b><span>完成测听操作</span><b>4</b><span>查看反馈报告</span></div></div></section>';
+const libraryBase=libraryPage;libraryPage=()=>libraryBase()+card('<h2>临床操作要点</h2><div class=info><b>测试前</b>：确认环境噪声、设备校准状态与换能器；耳机/骨振器由测试者正确佩戴，受试者不要自行移动。</div><div class=info><b>指导与给声</b>：说明“听到任何微弱声音立即反应，停止即停止反应”；纯音连续 1—2 s，给声间隔改变且不短于给声时程。</div><div class=info><b>阈值搜寻</b>：熟悉阶段 20 dB 下降、10 dB 上升；常规上升法未反应 +5 dB、有反应后 −10 dB，最多 5 次上升中同级 3 次反应判定听阈。</div><div class=info><b>骨导与掩蔽</b>：先气导后骨导；骨导需关注耳间衰减与掩蔽条件。任一未掩蔽气导听阈 ≥40 dB HL 时，按平台搜索法判断对侧掩蔽，并记录正确掩蔽级。</div><p class=mini>以上为教学流程提示，依据 GB/T 16296.1—2018 / ISO 8253-1:2010；正式临床测试须由受训合格人员在校准设备和合适环境中完成。</p>')
+const productHome=home;home=()=>productHome()+'<section class="product-intro-new"><div class="intro-title"><span>平台介绍</span><h2>面向听力学学生的临床流程训练平台</h2><p>把测试准备、刺激呈现、被试反馈、听阈记录和训练复盘整合到一个清晰的学习环境。</p></div><div class="intro-feature"><div><small>核心功能 01</small><h3>从“记步骤”到“做判断”</h3><p>系统不会只告诉学生答案，而是呈现模拟被试反馈，让学生按照测听规则调整声级，形成真正的操作熟练度。</p><ul><li>模拟听见与未听见反馈</li><li>支持 5 dB、10 dB 步进</li><li>记录每一次声级调整</li></ul></div><div class="intro-shot shot-console"><div class="shot-bar">测听控制台 <b>当前声级：40 dB HL</b></div><div class="shot-screen"><span>右耳</span><strong>1000 Hz</strong><strong>40 dB HL</strong></div><div class="shot-actions"><b>5 dB</b><b class="sel">10 dB</b><b>↓ 降</b><b>↑ 升</b><b class="wide">呈现刺激　Space</b></div></div></div><div class="intro-feature reverse"><div><small>核心功能 02</small><h3>操作结果实时形成听力图</h3><p>每个听阈点在记录后立即显示，学生可以及时检查耳别、频率、传导方式和符号是否正确。</p><ul><li>气导与骨导符号区分</li><li>耳别颜色清晰可见</li><li>支持点位复核与重测</li></ul></div><div class="intro-shot shot-chart"><div class="shot-bar">听力图 <b>右耳 · 气导</b></div><div class="chart-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shot-caption">○ 右气导　× 左气导　□ 骨导</div></div></div><div class="intro-feature"><div><small>核心功能 03</small><h3>训练结束后知道如何改进</h3><p>报告不仅给出分数，还会呈现完成度、常见错误和建议复习内容，帮助学生把一次练习转化为下一次进步。</p><ul><li>过程记录可回看</li><li>定位漏测和步进错误</li><li>支持针对性重复训练</li></ul></div><div class="intro-shot shot-report"><div class="shot-bar">训练报告 <b>本次练习</b></div><p>流程完成度 <strong>82%</strong></p><p>常见问题 <strong>步进错误 · 2 次</strong></p><p>建议复习 <strong>1000 Hz 气导</strong></p></div></div><div class="intro-flow"><span>使用流程</span><div><b>1</b>选择模式 <em>→</em><b>2</b>选择病例 <em>→</em><b>3</b>完成测听 <em>→</em><b>4</b>查看报告</div></div></section>';
+const homeBase6=home;home=()=>homeBase6()+'<section class="feature-showcase"><div class="showcase-head"><span>核心创新</span><h2>把“会不会测”，变成看得见的训练过程</h2><p>平台不只给结果，还把临床决策过程拆开呈现。</p></div><article class="feature-row"><div class="feature-copy"><em>01</em><h3>模拟真实被试反馈</h3><p>每次呈现刺激后，系统都会给出被试反应。学生需要根据反馈调整声级，而不是直接填写答案。</p><strong>训练重点：听见什么、下一步怎么调、为什么这样调。</strong></div><div class="screen-mock"><div class="mock-top">测听控制台 <span>当前声级：40 dB HL</span></div><div class="mock-wave"></div><div class="mock-buttons"><b>听见</b><b>未听见</b><b class="active">呈现刺激　Space</b></div></div></article><article class="feature-row reverse"><div class="feature-copy"><em>02</em><h3>边操作边形成听力图</h3><p>记录后的点位会立即出现在图上，耳别、频率和传导方式清晰区分，方便及时发现漏测和误记。</p><strong>训练重点：规范记录，而不是训练结束后凭记忆补填。</strong></div><div class="screen-mock chart-mock"><div class="mock-top">听力图 <span>右耳 · 气导</span></div><div class="mock-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="mock-legend">○ 右气导　× 左气导　□ 骨导</div></div></article><article class="feature-row"><div class="feature-copy"><em>03</em><h3>训练结束后自动复盘</h3><p>报告不仅显示分数，还会告诉你在哪个频率、哪个步骤出现问题，并支持回到对应点位重新练习。</p><strong>训练重点：知道错在哪里，下一次具体改什么。</strong></div><div class="screen-mock report-mock"><div class="mock-top">训练报告 <span>本次练习</span></div><div class="report-line"><b>流程完成度</b><span>82%</span></div><div class="report-line"><b>常见问题</b><span>步进错误 · 2 次</span></div><div class="report-line"><b>建议复习</b><span>1000 Hz 气导</span></div></div></article></section>';
+const homeBase5=home;home=()=>homeBase5()+'<section class="manual-extra"><div><span>操作提示</span><h2>每一次点击，都对应一个临床判断</h2><p>不要只追求完成按钮。先确认耳别和频率，再判断被试反馈，最后根据规则调整声级并记录。</p></div><div class="extra-grid"><article><b>测试前</b><p>确认安静环境、换能器、测试耳、频率和步进大小。指导被试听到任何微弱声音都要及时反应。</p></article><article><b>呈现后</b><p>听见：按规则降低声级；未听见：按规则提高声级。每次调整前先观察当前反馈，避免连续盲目点击。</p></article><article><b>完成后</b><p>检查听力图点位、耳别符号和频率是否正确，再查看报告中的漏测、误判和步进错误。</p></article></div></section>';
+const homeBase4=home;home=()=>homeBase4()+'<section class="manual-guide"><div class="manual-title"><span>使用说明</span><h2>从进入平台到完成训练</h2><p>建议第一次使用时按照以下顺序操作；熟悉后可直接进入对应模块练习。</p></div><div class="manual-overview"><article><b>01</b><h3>选择训练模式</h3><p>教学模式会逐步提示关键步骤；自主练习保留过程反馈；模拟考核只显示任务和被试应答。</p></article><article><b>02</b><h3>进入病例练习</h3><p>病例会提供耳别、频率和预设听力情况。先完成测试准备，再进入气导或骨导测听。</p></article><article><b>03</b><h3>完成记录与复盘</h3><p>记录听阈后查看听力图和评分报告，重点检查漏测点、步进错误和耳别记录。</p></article></div><div class="manual-details"><details open><summary>气导测听怎么操作？</summary><p>选择测试耳和频率 → 点击“呈现刺激” → 根据“听见/未听见”调整声级 → 按当前判定规则达到阈值后记录。常规升降法中，未听见通常上升 5 dB，听见后下降 10 dB；以页面显示的判定规则为准。</p></details><details><summary>骨导测听怎么操作？</summary><p>先确认骨振器放置位置和测试耳 → 选择频率 → 呈现刺激并记录反馈 → 在需要时结合气导结果判断是否需要掩蔽。骨导频率范围与页面提示一致，不支持的频率不会进入测试。</p></details><details><summary>快捷键和控制方法</summary><p>在测听控制区：<kbd>S</kbd> 或“↑升”提高当前声级，<kbd>F</kbd> 或“↓降”降低当前声级，<kbd>Space</kbd> 呈现刺激，<kbd>R</kbd> 记录听阈。步进大小可在 5 dB 和 10 dB 之间切换；快捷键调整的就是当前选定耳别、频率和传导方式的声级。</p></details><details><summary>如何看听力图和训练报告？</summary><p>听力图按耳别、传导方式和频率显示已记录点；报告会汇总完成度、操作过程、判定规则和常见错误。发现异常时可返回对应频率重测，而不是直接修改结果。</p></details></div></section>';
+const libraryBase2=libraryPage;libraryPage=()=>libraryBase2()+card('<h2>临床测试模块</h2><p class=mini>按仪器培训资料组织为“给声—反应/评分—记录—结果复核”流程。</p>'+row(btn('言语测听','clinicalGuide(0)','go')+btn('QuickSIN / BKB-SIN','clinicalGuide(1)')+btn('掩蔽与平台搜索','clinicalGuide(2)')));
+function clinicalGuide(type){let data=[['言语测听','SDT：记录首次察觉言语的最低级；SRT：用熟悉的双音节词/等效材料，记录约 50% 正确的言语识别阈；WRS/SRS：固定给声级，逐词给声并记录正确率；MCL/UCL 需单独记录舒适与不舒适范围。测试前确认换能器、词表、耳别、给声级和是否掩蔽。','结果应与 PTA、SRT/SDT 和词识别表现交叉核对；词表、给声级、计分方式和掩蔽条件必须写入记录。'],['QuickSIN / BKB-SIN','在校准声场或规定换能器下呈现句子与背景噪声；按材料要求保持呈现级与信噪比条件，逐句记录关键词/目标词正确数。QuickSIN 重点估计噪声下信噪比损失；BKB-SIN适用于需要句子材料的训练。','不得把一次噪声下得分直接解释为诊断结论；需记录噪声类型、呈现级、耳别/声场条件、句表版本和评分规则。'],['掩蔽与平台搜索','先判断是否需要对侧掩蔽；刺激声送测试耳，掩蔽噪声送非测试耳。以非测试耳听阈作为初始有效掩蔽级，按 5 dB 逐步增加，观察测试音是否保持可听。','当掩蔽噪声增加超过 10 dB 而测试音级无需增加且仍可听，记录平台与正确掩蔽级；同时警惕过掩蔽，并记录换能器、耳别和噪声类型。']][type];modal('<h2>'+data[0]+'</h2><p>'+data[1]+'</p><div class=rulebox><b>训练记录要求</b><br>'+data[2]+'</div><p class=mini>教学模拟内容依据临床训练资料整理；正式测试需由受训合格人员使用经校准设备和授权材料完成。</p><p>'+btn('知道了','$("pop").close()','go')+'</p>')}
+let processStep=0;function processModule(type){let names=['言语测听流程训练','噪声下言语测听流程训练','掩蔽与平台搜索流程训练'],steps=[['确认耳别、换能器、词表与给声级','说明反应方式并完成试呈现','按规定给声并逐项评分','记录 SDT/SRT/WRS 或 MCL/UCL','核对 PTA 与言语结果并完成备注'],['确认声场/耳机、噪声类型与句表','说明目标词评分方法','按规定信噪比逐句呈现','记录关键词正确数与测试条件','计算/核对 SNR 损失并写出复核提示'],['判断是否达到掩蔽条件','确定测试耳与非测试耳','以非测试耳阈值设初始掩蔽级','按 5 dB 搜索并识别平台','记录正确掩蔽级并检查过掩蔽']][type];let done=Math.min(processStep,steps.length);modal('<h2>'+names[type]+'</h2><p class=mini>目标：熟练完成临床操作流程，不替代正式临床判断。</p>'+map(steps,(x,i)=>'<div class="info" style="opacity:'+(i<=done?'1':'.55')+'"><b>'+(i<done?'✓':i===done?'▶':'○')+' '+(i+1)+'. '+x+'</b></div>')+'<div class=rulebox>当前进度：'+done+' / '+steps.length+'<br><small>'+(done===steps.length?'流程完成：请复述关键记录字段并进行自评。':'完成当前步骤后点击“下一步”，训练过程按顺序进行。')+'</small></div><p>'+btn(done<steps.length?'下一步':'重新训练',done<steps.length?'processStep++;processModule('+type+')':'processStep=0;processModule('+type+')','go')+btn('退出','$("pop").close()')+'</p>')}
+const modesBase=modes;modes=()=>modesBase();
+let speechTrial=null;
+const oldProcessModule=processModule;
+processModule=function(type){if(type!==0)return oldProcessModule(type);if(!speechTrial)speechTrial={level:40,mode:'SRT',ear:'右耳',log:[],reply:null,record:null};speechPanel()};
+function speechPanel(){let t=speechTrial,rows=t.log,words=['苹果','火车','电脑','花园','雨伞','学校'],word=words[rows.length%words.length];
+modal('<h2>言语测听 · 操作训练</h2><p>选择测试类型，调整给声级，呈现后判读模拟被试的复述。</p><div class=row>'+['SRT','WRS','SDT'].map(m=>btn(m,"speechMode('"+m+"')",t.mode===m?'on':'')).join('')+'</div><p><b>'+t.mode+'</b> · '+(t.mode==='SRT'?'言语识别阈，目标约 50% 正确':t.mode==='WRS'?'固定给声级，计算词识别正确率':'言语察觉阈，目标约 50% 察觉')+'</p><div class=rulebox>模拟被试 · '+t.ear+' · 当前给声级 <b style="font-size:24px">'+t.level+' dB HL</b></div><div class=row>'+btn('−10 dB','speechAdjust(-10)')+btn('−5 dB','speechAdjust(-5)')+btn('+5 dB','speechAdjust(5)')+btn('+10 dB','speechAdjust(10)')+'</div><p>'+btn('呈现言语刺激','speechPresent()','go')+'</p>'+(t.reply?'<div class=info>被试反馈 · '+t.reply.answer+'<div class=row>'+btn('正确','speechMark(true)')+btn('错误','speechMark(false)')+'</div></div>':'')+'<p class=mini>'+(t.mode==='SRT'?'教学搜索可先降 10 dB，出现错误后升 5 dB，在阈值附近多词复核。具体步距依所用言语材料和规程。':t.mode==='WRS'?'保持选定给声级，逐词评分。':'记录是否察觉言语，不要求正确复述。')+'</p><p>已评分 '+rows.length+' 项 · 正确 '+rows.filter(r=>r.ok).length+' 项</p><div style="max-height:140px;overflow:auto">'+rows.slice().reverse().map(r=>'<div>'+r.level+' dB HL · '+r.word+' → '+(r.ok?'正确':'错误')+'</div>').join('')+'</div>'+(t.record?'<div class=info>'+t.record+'</div>':'')+'<p>'+btn('记录结果','speechRecord()','hot')+btn('重新训练','speechTrial=null;processModule(0)')+btn('退出','$("pop").close();speechTrial=null')+'</p><small>教学模拟，不播放校准言语材料。依据 ASHA Guidelines for Determining Threshold Level for Speech (1988)。</small>')}
+function speechMode(m){speechTrial={level:40,mode:m,ear:'右耳',log:[],reply:null,record:null};speechPanel()}
+function speechAdjust(d){if(speechTrial.reply)return;speechTrial.level=Math.max(-10,Math.min(120,speechTrial.level+d));speechPanel()}
+function speechPresent(){let t=speechTrial;if(t.reply)return;let word=['苹果','火车','电脑','花园','雨伞','学校'][t.log.length%6],ok=Math.random()<1/(1+Math.exp(-(t.level-15)/5));t.reply={word,level:t.level,answer:t.mode==='SDT'?(ok?'听到言语':'未听到'):ok?word:'没有听清'};speechPanel();let box=$('pop').querySelector('.info');if(box)box.insertAdjacentHTML('afterbegin','<div>目标词 · <b>'+word+'</b></div>')}
+function speechMark(ok){let t=speechTrial;if(!t.reply)return;let r=t.reply,actual=t.mode==='SDT'?r.answer==='听到言语':r.answer===r.word;t.log.push({...r,ok});t.reply=null;t.record=null;t.feedback=actual;speechPanel()}
+function speechRecord(){let t=speechTrial;if(!t.log.length||t.reply)return;let n=t.log.length;t.record=t.mode==='WRS'?'本次正确率 '+Math.round(100*t.log.filter(r=>r.ok).length/n)+'%（'+n+' 项，教学记录）':'已记录 '+n+' 项反应。请比较各声级正确率，复核约 50% 点；样本不足时不判定阈值。';speechPanel()}
+window.addEventListener('message',e=>{if(e.data?.type==='pause-audio'){busy=false;busyUntil=0;try{audio?.close()}catch{};audio=null;draw()}})
+const changeBase=change;change=(e,f)=>{changeBase(e,f);if(!busy&&page==='run'&&s){s.l=40;draw()}};
+const drawFreqBase=draw;draw=()=>{drawFreqBase();if(s){let lcd=document.querySelector('.lcd');if(lcd){let cells=lcd.querySelectorAll('div');if(cells[0])cells[0].innerHTML=(s.f===6?125:F[s.f])+' <small>Hz</small>';if(cells[1])cells[1].innerHTML=s.l+' <small>dB HL</small>';let old=lcd.parentElement.querySelector('.current-ear');if(old)old.remove();let tag=document.createElement('div');tag.className='current-ear';tag.textContent='当前测试耳：'+(['右耳','左耳'][s.e]||'未选择');lcd.parentElement.insertBefore(tag,lcd)}}};
+const helpBase=help;help=()=>{modal('<h2>测听操作规则</h2><p><b>上升法</b>：标准判定为最多 5 次上升中，同一声级有 3 次反应。简化判定为 3 次上升中，同一声级有 2 次反应。</p><p><b>升降法</b>：标准判定为 3 次上升和 3 次下降。简化判定为 2 次上升和 2 次下降，且最小反应级差不超过 5 dB。</p><p>当前选择的判定方式会同步显示在测听控制区和训练报告中。阈值记录前需要满足当前规则。</p><p>'+btn('打开完整帮助','helpBase()','go')+btn('关闭','$("pop").close()')+'</p>')};
+const drawBase=draw;draw=function(){drawBase();if(page==='run'&&s?.j<=3){let box=document.querySelector('.freqs'),old=box?.querySelector('[data-f125]');if(old)old.remove();let bc=box?.querySelector('button[disabled]');if(bc&&s.j===3&&bc.textContent.includes('8000')){bc.disabled=false;bc.removeAttribute('title');bc.innerHTML='8000';bc.onclick=()=>{if(!busy){s.f=5;s.l=s.startLvl;s.run=[];notice='已切换至 8000 Hz 骨导';draw()}}}if(box&&s.j!==3){let b=document.createElement('button');b.type='button';b.dataset.f125='1';b.textContent='125';b.className=s.f===6?'on':'';b.onclick=()=>{if(!busy){s.f=6;s.l=s.startLvl;s.run=[];notice='已切换至 125 Hz 气导';draw()}};box.prepend(b)}}};
+const homeUseBase=draw;draw=function(){homeUseBase();if(page==='home'&&!document.getElementById('homeUse')){let target=document.querySelector('.intro-flow');if(target){let b=document.createElement('button');b.id='homeUse';b.className='go home-use';b.textContent='立即使用';b.onclick=()=>go('modes');target.appendChild(b)}}};draw();if(page!=='patient'&&!db.p.length)profile()
+</script></html>
